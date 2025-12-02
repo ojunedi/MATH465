@@ -1,0 +1,505 @@
+\documentclass[12pt]{exam}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsthm, amsmath}
+\newtheorem{thm}{Theorem}
+\usepackage{tikz}
+\theoremstyle{definition}
+\newtheorem{prb}[thm]{Problem}
+\setcounter{section}{-1}
+\usepackage{enumitem}
+\usepackage{amsfonts, amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\printanswers
+
+\begin{document}
+This problem set is due on {\bf Thursday, October 2 by midnight}. Submit your solutions on Gradescope. Include the names of everyone you worked with on this problem set. 
+
+\begin{prb}
+  A \emph{plane tree} (also called an \emph{ordered rooted tree}) is a tree with a distinguished root vertex where each vertex has a total ordering of its children. Give a generating function proof that the number of plane trees with $n$ vertices is a Catalan number. Note that plane trees \emph{must} have a root, so there are no plane trees on $0$ vertices.
+  (Hint: It may help to think in terms of plane trees whose root has 1 child, 2 children, 3 children, etc.)
+\end{prb}
+
+\begin{solution}
+    Fix \(n\ge 1\). A plane tree on \(n\) vertices consists of a single root together with an ordered list of its children, each child being the root of a (nonempty) plane subtree. If the root has \(k\ge 0\) children, and the sizes of those subtrees (from left to right) are \(n_1,\dots,n_k\) with \(n_i\ge 1\) and \(n_1+\cdots+n_k=n-1\), then the number of such trees is
+\[
+t_{n_1}\,t_{n_2}\cdots t_{n_k}.
+\]
+Summing over all ordered compositions of \(n-1\) yields the recurrence
+\[
+t_n=\sum_{k\ge 0}\;\sum_{\substack{n_1+\cdots+n_k=n-1\\ n_i\ge 1}} \; t_{n_1}t_{n_2}\cdots t_{n_k}
+\qquad(n\ge 1),
+\]
+with initial value \(t_1=1\) (a single root).
+
+Introduce the ordinary generating function
+\[
+T(x)=\sum_{n\ge 1} t_n x^n.
+\]
+The combinatorial decomposition “one root + ordered list of subtrees” translates directly into
+\[
+T(x)=x\bigl(1+T(x)+T(x)^2+\cdots\bigr)=\frac{x}{1-T(x)}.
+\]
+Equivalently,
+\[
+T(x)^2-T(x)+x=0.
+\]
+Solving the quadratic and choosing the branch with \(T(0)=0\) gives
+\[
+T(x)=\frac{1-\sqrt{1-4x}}{2}.
+\]
+Write \(T(x)=x\,C(x)\). Then
+\[
+x\,C(x)=\frac{x}{1-x\,C(x)}\quad\Longrightarrow\quad C(x)=1+x\,C(x)^2,
+\]
+which is the defining functional equation for the Catalan generating function. Hence
+\[
+C(x)=\sum_{m\ge 0} C_m x^m,\qquad C_m=\frac{1}{m+1}\binom{2m}{m}.
+\]
+Therefore
+\[
+T(x)=x\,C(x)=\sum_{n\ge 1} C_{n-1}\,x^n,
+\]
+so \(t_n=C_{n-1}=\dfrac{1}{n}\binom{2n-2}{\,n-1\,}\) for all \(n\ge 1\). This proves that the number of plane trees with \(n\) vertices is the \((n-1)\)-st Catalan number.
+\end{solution}
+
+\begin{prb}
+  A \emph{left-right binary} tree is a possibly empty tree where each vertex has 0 children, only a left child, only a right child, or both a left and a right child. Give a generating function proof that the number of left-right binary trees with $n$ vertices is a Catalan number. Below is the $n = 3$ case
+
+  \begin{center}
+  
+\begin{tikzpicture}[every node/.style={circle, fill=black, minimum size=5pt, inner sep=0pt}]
+
+% Tree 1: Root with both left and right children
+\begin{scope}[shift={(0, 0)}] % Tree 1 centered at (0, 0)
+    \coordinate (root1) at (0, 0);
+    \coordinate (left1) at (-1, -1);
+    \coordinate (right1) at (1, -1);
+
+    \node at (root1) {};
+    \node at (left1) {};
+    \node at (right1) {};
+
+    \draw (root1) -- (left1);
+    \draw (root1) -- (right1);
+\end{scope}
+
+% Tree 2: Root with left child having a left child
+\begin{scope}[shift={(4, 0)}] % Tree 2 centered at (3, 0)
+    \coordinate (root2) at (0, 0);
+    \coordinate (left2) at (-1, -1);
+    \coordinate (leftleft2) at (-2, -2);
+
+    \node at (root2) {};
+    \node at (left2) {};
+    \node at (leftleft2) {};
+
+    \draw (root2) -- (left2);
+    \draw (left2) -- (leftleft2);
+\end{scope}
+
+% Tree 3: Root with left child having a right child
+\begin{scope}[shift={(6, 0)}] % Tree 3 centered at (6, 0)
+    \coordinate (root3) at (0, 0);
+    \coordinate (left3) at (-1, -1);
+    \coordinate (leftright3) at (0, -2);
+
+    \node at (root3) {};
+    \node at (left3) {};
+    \node at (leftright3) {};
+
+    \draw (root3) -- (left3);
+    \draw (left3) -- (leftright3);
+\end{scope}
+
+% Tree 4: Root with right child having a left child
+\begin{scope}[shift={(8, 0)}] % Tree 4 centered at (9, 0)
+    \coordinate (root4) at (0, 0);
+    \coordinate (right4) at (1, -1);
+    \coordinate (rightleft4) at (0, -2);
+
+    \node at (root4) {};
+    \node at (right4) {};
+    \node at (rightleft4) {};
+
+    \draw (root4) -- (right4);
+    \draw (right4) -- (rightleft4);
+\end{scope}
+
+% Tree 5: Root with right child having a right child
+\begin{scope}[shift={(10, 0)}] % Tree 5 centered at (12, 0)
+    \coordinate (root5) at (0, 0);
+    \coordinate (right5) at (1, -1);
+    \coordinate (rightright5) at (2, -2);
+
+    \node at (root5) {};
+    \node at (right5) {};
+    \node at (rightright5) {};
+
+    \draw (root5) -- (right5);
+    \draw (right5) -- (rightright5);
+\end{scope}
+
+\end{tikzpicture}
+
+  \end{center}
+\end{prb}
+
+\begin{solution}
+    Set \(b_0=1\) for the empty tree. For \(n\ge 1\), a tree with \(n\) vertices has a root and two (possibly empty) subtrees whose total size is \(n-1\).
+If the left subtree has \(i\) vertices, then the right has \(n-1-i\) vertices, giving \(b_i\,b_{n-1-i}\) possibilities.
+Summing over \(i=0,1,\dots,n-1\),
+\[
+b_n=\sum_{i=0}^{n-1} b_i\,b_{n-1-i}\qquad(n\ge 1),\quad b_0=1.
+\]
+
+Let \(B(x)=\sum_{n\ge 0} b_n x^n\).
+We expand the product directly:
+\[
+B(x)^2=\Big(\sum_{i\ge 0} b_i x^i\Big)\Big(\sum_{j\ge 0} b_j x^j\Big)
+=\sum_{m\ge 0}\Big(\sum_{i+j=m} b_i b_j\Big)x^{m}.
+\]
+Multiplying by \(x\) yields
+\[
+xB(x)^2=\sum_{m\ge 0}\Big(\sum_{i+j=m} b_i b_j\Big)x^{m+1}
+=\sum_{n\ge 1}\Big(\sum_{i=0}^{n-1} b_i b_{n-1-i}\Big)x^{n}.
+\]
+By the recurrence, the coefficient of \(x^n\) in the right-hand series equals \(b_n\) for every \(n\ge 1\), while \(b_0=1\) is the constant term of \(B(x)\).
+Hence the generating function satisfies the identity
+\[
+B(x)=1+xB(x)^2.
+\]
+
+Solving \(xB(x)^2-B(x)+1=0\) and using \(B(0)=1\) gives
+\[
+B(x)=\frac{1-\sqrt{1-4x}}{2x}.
+\]
+This is the Catalan generating function, so \(B(x)=\sum_{n\ge 0} C_n x^n\) with \(C_n=\frac{1}{n+1}\binom{2n}{n}\).
+Therefore \(b_n=C_n\) for all \(n\ge 0\)
+\end{solution}
+
+\begin{prb}
+Show that the number of points of the form $(m,0)$ on all Dyck path from  $(0,0)$ to $(2n-2,0)$ is a Catalan number. Below are such points [colored in {\color{red} red}] for $n=3$:
+\begin{center}
+\begin{tikzpicture}[every node/.style={circle, fill=black, minimum size=5pt, inner sep=0pt}]
+
+% Dyck path 1 from (0,0) to (4,0)
+\begin{scope}[shift={(0, 0)}]
+    \coordinate (1) at (0, 0);
+    \coordinate (2) at (1,1);
+    \coordinate (3) at (2,0);
+    \coordinate (4) at (3,1);
+    \coordinate (5) at (4,0);
+    \node[red] at (1) {};
+    \node at (2) {};
+    \node[red] at (3) {};
+    \node at (4) {};
+    \node[red] at (5) {};
+    
+    \draw (1)--(2)--(3)--(4)--(5);
+\end{scope}
+
+% Dyck path 2
+\begin{scope}[shift={(5, 0)}]
+    \coordinate (1) at (0,0);
+    \coordinate (2) at (1,1);
+    \coordinate (3) at (2,2);
+    \coordinate (4) at (3,1);
+    \coordinate (5) at (4,0);
+    \node[red] at (1) {};
+    \node at (2) {};
+    \node at (3) {};
+    \node at (4) {};
+    \node[red] at (5) {};
+    
+    \draw (1)--(2)--(3)--(4)--(5);
+\end{scope}
+
+\end{tikzpicture}
+
+\end{center}
+\end{prb}
+
+\begin{solution}
+We need to count the total number of points of the form $(m,0)$ (points on the $x$-axis) across all Dyck paths from $(0,0)$ to $(2n-2,0)$.
+Now, we count how many times each point $(2j,0)$ appears across all paths, where $0 \leq j \leq n-1$. For a point $(2j,0)$ to appear on a Dyck path, the path must go from $(0,0)$ to $(2j,0)$ as a valid Dyck path
+, then from $(2j,0)$ to $(2n-2,0)$ as a valid Dyck path
+The number of Dyck paths from $(0,0)$ to $(2j,0)$ is $C_j$.
+The number of Dyck paths from $(2j,0)$ to $(2n-2,0)$ is equivalent to the number of Dyck paths from $(0,0)$ to $(2n-2-2j,0)$, which is $C_{n-1-j}$. Therefore, the point $(2j,0)$ is counted $C_j \cdot C_{n-1-j}$ times across all paths.
+The total count is:
+\begin{equation*}
+\sum_{j=0}^{n-1} C_j \cdot C_{n-1-j}
+\end{equation*}
+This sum is exactly the recurrence relation that defines the Catalan numbers:
+\begin{equation*}
+C_n = \sum_{j=0}^{n-1} C_j \cdot C_{n-1-j}
+\end{equation*}
+Therefore, the number of points of the form $(m,0)$ on all Dyck paths from $(0,0)$ to $(2n-2,0)$ is ${C_n}$, the $n$-th Catalan number.
+\end{solution}
+
+\begin{prb}
+  How many permutations in $S_n$ do not have a cycle of length $k$? As $n\rightarrow\infty$, what fraction of permutations do not have a cycle of length $k$?
+\end{prb}
+
+\begin{solution}
+Let $a_n(k)$ denote the number of permutations in $S_n$ that do not have any cycle of length $k$.
+We will count permutations that have at least one $k$-cycle, then subtract from $n!$ to get the permutations with no $k$-cycles.
+Let $B_i$ be the set of permutations having a specific $k$-cycle on a fixed set of $k$ elements indexed by $i$. By inclusion-exclusion, we need to compute:
+\begin{equation*}
+a_n(k) = n! - |\text{permutations with at least one } k\text{-cycle}|
+\end{equation*}
+Consider permutations with exactly $m$ disjoint $k$-cycles, where $mk \leq n$.
+To construct such a permutation:
+\begin{enumerate}
+    \item Choose $mk$ elements for the cycles: $\binom{n}{mk}$ ways
+    \item Partition these $mk$ elements into $m$ groups of size $k$: $\frac{(mk)!}{(k!)^m \cdot m!}$ ways
+    \begin{itemize}
+        \item Total ways to arrange $mk$ elements: $(mk)!$
+        \item Divide by $(k!)^m$ since order within each group doesn't matter for partitioning
+        \item Divide by $m!$ since the order of the groups doesn't matter
+    \end{itemize}
+    \item Form a cycle from each group of $k$ elements: $(k-1)!$ ways per group
+    \begin{itemize}
+        \item Total for all $m$ groups: $(k-1)!^m$ ways
+    \end{itemize}
+    \item Permute the remaining $(n-mk)$ elements arbitrarily: $(n-mk)!$ ways
+\end{enumerate}
+
+The total number of such permutations is:
+\begin{align*}
+N_m &= \binom{n}{mk} \cdot \frac{(mk)!}{(k!)^m \cdot m!} \cdot (k-1)!^m \cdot (n-mk)!\\
+&= \frac{n!}{(mk)!(n-mk)!} \cdot \frac{(mk)!}{(k!)^m \cdot m!} \cdot (k-1)!^m \cdot (n-mk)!\\
+&= \frac{n!}{(k!)^m \cdot m!} \cdot (k-1)!^m\\
+&= \frac{n!}{k^m \cdot m!}
+\end{align*}
+where we used the fact that $k! = k \cdot (k-1)!$.
+By the inclusion-exclusion principle, the number of permutations with at least one $k$-cycle is:
+\begin{align*}
+&\sum_{m=1}^{\lfloor n/k \rfloor} (-1)^{m+1} N_m\\
+&= \sum_{m=1}^{\lfloor n/k \rfloor} (-1)^{m+1} \frac{n!}{k^m \cdot m!}\\
+&= n! \sum_{m=1}^{\lfloor n/k \rfloor} \frac{(-1)^{m+1}}{k^m \cdot m!}
+\end{align*}
+
+Therefore, the number of permutations with NO $k$-cycles is:
+\begin{align*}
+a_n(k) &= n! - n! \sum_{m=1}^{\lfloor n/k \rfloor} \frac{(-1)^{m+1}}{k^m \cdot m!}\\
+&= n! \left(1 - \sum_{m=1}^{\lfloor n/k \rfloor} \frac{(-1)^{m+1}}{k^m \cdot m!}\right)\\
+&= n! \left(1 + \sum_{m=1}^{\lfloor n/k \rfloor} \frac{(-1)^{m}}{k^m \cdot m!}\right)\\
+&= n! \sum_{m=0}^{\lfloor n/k \rfloor} \frac{(-1)^{m}}{k^m \cdot m!}
+\end{align*}
+\begin{equation*}
+\boxed{a_n(k) = n! \sum_{m=0}^{\lfloor n/k \rfloor} \frac{(-1)^{m}}{k^m \cdot m!}}
+\end{equation*}
+The fraction of permutations without a $k$-cycle is:
+\begin{equation*}
+\frac{a_n(k)}{n!} = \sum_{m=0}^{\lfloor n/k \rfloor} \frac{(-1)^{m}}{k^m \cdot m!}
+\end{equation*}
+As $n \to \infty$, we have $\lfloor n/k \rfloor \to \infty$, so:
+\begin{align*}
+\lim_{n \to \infty} \frac{a_n(k)}{n!} &= \sum_{m=0}^{\infty} \frac{(-1)^{m}}{k^m \cdot m!}\\
+&= \sum_{m=0}^{\infty} \frac{(-1/k)^m}{m!}\\
+&= e^{-1/k}
+\end{align*}
+Therefore, as $n \to \infty$, the fraction of permutations without a $k$-cycle converges to $\boxed{e^{-1/k}}$.
+\end{solution}
+
+\begin{prb}
+How many permutations $w=w_1\cdots w_n\in S_n$ have no fixed points (i.e. no $i$ such that $w_i=i$)?
+\end{prb}
+
+\begin{solution}
+    
+   We use the inclusion-exclusion principle to find the number of derangements (permutations without fixed points) in $S_n$. Let $A_i$ be the set of permutations in $S_n$ that fix element $i$ (i.e., permutations where element $i$ is in position $i$). We want to count permutations with no fixed points, which means permutations not in any $A_i$:
+   
+\begin{equation*}
+D_n = |S_n \setminus (A_1 \cup A_2 \cup \cdots \cup A_n)|
+\end{equation*}
+By the complement principle:
+\begin{equation*}
+D_n = n! - |A_1 \cup A_2 \cup \cdots \cup A_n|
+\end{equation*}
+By the inclusion-exclusion principle:
+\begin{align*}
+|A_1 \cup \cdots \cup A_n| = &\sum_{i} |A_i| - \sum_{i<j} |A_i \cap A_j| + \sum_{i<j<k} |A_i \cap A_j \cap A_k| \\
+&- \cdots + (-1)^{n+1} |A_1 \cap \cdots \cap A_n|
+\end{align*}
+For any subset of $k$ indices $\{i_1, i_2, \ldots, i_k\}$ 
+$|A_{i_1} \cap A_{i_2} \cap \cdots \cap A_{i_k}|$ = number of permutations fixing all of elements $i_1, i_2, \ldots, i_k$. This equals $(n-k)!$ (we fix $k$ elements and permute the remaining $n-k$)
+Since there are $\binom{n}{k}$ ways to choose $k$ elements from $n$, we have:
+\begin{equation*}
+|A_1 \cup \cdots \cup A_n| = \sum_{k=1}^{n} (-1)^{k+1} \binom{n}{k}(n-k)!
+\end{equation*}
+Since $\binom{n}{k} = \frac{n!}{k!(n-k)!}$:
+\begin{align*}
+|A_1 \cup \cdots \cup A_n| &= \sum_{k=1}^{n} (-1)^{k+1} \frac{n!}{k!(n-k)!} \cdot (n-k)! \\
+&= \sum_{k=1}^{n} (-1)^{k+1} \frac{n!}{k!}
+\end{align*}
+Therefore:
+\begin{align*}
+D_n &= n! - \sum_{k=1}^{n} (-1)^{k+1} \frac{n!}{k!}\\
+&= n! + \sum_{k=1}^{n} (-1)^k \frac{n!}{k!}\\
+&= n!\left(1 + \sum_{k=1}^{n} \frac{(-1)^k}{k!}\right)\\
+&= n! \sum_{k=0}^{n} \frac{(-1)^k}{k!}
+\end{align*}
+
+Thus we have shown:
+\begin{equation*}
+\boxed{D_n = n! \sum_{k=0}^{n} \frac{(-1)^k}{k!}}
+\end{equation*}
+    
+\end{solution}
+
+
+\begin{prb}
+How many integers are there between 1 and 1,234,567 that are neither perfect squares nor perfect cubes?
+\end{prb}
+
+\begin{solution}
+We will count integers from 1 to 1,234,567 that are neither perfect squares nor perfect cubes using the inclusion-exclusion principle.
+Total integers from 1 to 1,234,567: \textbf{1,234,567}
+Perfect squares are of the form $n^2$ where $n \geq 1$.
+The largest $n$ such that $n^2 \leq 1,234,567$:
+\begin{align*}
+n_{\max} &= \lfloor\sqrt{1,234,567}\rfloor\\
+&= \lfloor 1111.11\ldots \rfloor\\
+&= 1111
+\end{align*}
+Number of perfect squares: \textbf{1,111} \\
+Perfect cubes are of the form $n^3$ where $n \geq 1$.
+The largest $n$ such that $n^3 \leq 1,234,567$:
+\begin{align*}
+n_{\max} &= \lfloor\sqrt[3]{1,234,567}\rfloor\\
+&= \lfloor 107.27\ldots \rfloor\\
+&= 107
+\end{align*}
+Number of perfect cubes: \textbf{107} \\
+A number is both a perfect square and a perfect cube if and only if it is a perfect sixth power.
+The largest $n$ such that $n^6 \leq 1,234,567$:
+\begin{align*}
+n_{\max} &= \lfloor\sqrt[6]{1,234,567}\rfloor\\
+&= \lfloor 10.35\ldots \rfloor\\
+&= 10
+\end{align*}
+Number of perfect sixth powers: \textbf{10}
+By the inclusion-exclusion principle, the number of integers that are either perfect squares OR perfect cubes is:
+\begin{align*}
+|\text{Squares} \cup \text{Cubes}| &= |\text{Squares}| + |\text{Cubes}| - |\text{Squares} \cap \text{Cubes}|\\
+&= 1,111 + 107 - 10\\
+&= 1,208
+\end{align*}
+The number of integers that are NEITHER perfect squares NOR perfect cubes:
+\begin{align*}
+\text{Answer} &= \text{Total} - |\text{Squares} \cup \text{Cubes}|\\
+&= 1,234,567 - 1,208\\
+&= \boxed{1,233,359}
+\end{align*}
+\end{solution}
+
+\begin{prb}
+Let $[n] := \{1, \dots, n\}$. Recall that the \emph{image} of a function $f: X \to Y$ is the set $\text{im}(f) := \{f(x) \mid x \in X\}$. How many functions $f: [5] \to [10]$ satisfy $\{8, 9, 10\} \subseteq \text{im}(f)$.
+\end{prb}
+\begin{solution}
+We need to count functions $f: [5] \to [10]$ where the image contains the set $\{8, 9, 10\}$.
+We will use the complement: count functions where at least one of 8, 9, or 10 is NOT in the image, then subtract from the total.
+Let us define:
+\begin{itemize}
+    \item $A$ = functions where 8 is not in the image
+    \item $B$ = functions where 9 is not in the image
+    \item $C$ = functions where 10 is not in the image
+\end{itemize}
+We want functions NOT in $A \cup B \cup C$ (i.e., functions where 8, 9, AND 10 are all in the image).
+Total functions from $[5]$ to $[10]$:
+\begin{equation*}
+10^5 = 100,000
+\end{equation*}
+By the inclusion-exclusion principle:
+\begin{equation*}
+|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|
+\end{equation*}
+Computing each term:
+\begin{itemize}
+    \item $|A|$ = number of functions not using 8 = functions from $[5]$ to $[10]\setminus\{8\}$
+    \begin{itemize}
+        \item $[10]\setminus\{8\}$ has 9 elements
+        \item So $|A| = 9^5 = 59,049$
+    \end{itemize}
+    \item Similarly: $|B| = 9^5 = 59,049$ and $|C| = 9^5 = 59,049$
+\end{itemize}
+\begin{itemize}
+    \item $|A \cap B|$ = functions not using 8 or 9 = functions from $[5]$ to $[10]\setminus\{8,9\}$
+    \begin{itemize}
+        \item $[10]\setminus\{8,9\}$ has 8 elements
+        \item So $|A \cap B| = 8^5 = 32,768$
+    \end{itemize}
+    \item Similarly: $|A \cap C| = 8^5 = 32,768$ and $|B \cap C| = 8^5 = 32,768$
+\end{itemize}
+\begin{itemize}
+    \item $|A \cap B \cap C|$ = functions not using 8, 9, or 10 = functions from $[5]$ to $[10]\setminus\{8,9,10\}$
+    \begin{itemize}
+        \item $[10]\setminus\{8,9,10\}$ has 7 elements
+        \item So $|A \cap B \cap C| = 7^5 = 16,807$
+    \end{itemize}
+\end{itemize}
+Substituting into the inclusion-exclusion formula:
+\begin{align*}
+|A \cup B \cup C| &= 3(59,049) - 3(32,768) + 16,807\\
+&= 177,147 - 98,304 + 16,807\\
+&= 95,650
+\end{align*}
+The number of functions with $\{8, 9, 10\} \subseteq \text{im}(f)$ is:
+\begin{align*}
+\text{Answer} &= \text{Total functions} - |A \cup B \cup C|\\
+&= 10^5 - 95,650\\
+&= 100,000 - 95,650\\
+&= \boxed{4,350}
+\end{align*}
+\end{solution}
+
+\begin{prb}
+  Recall that a \emph{descent} of a permutation $w$ is a position $i$ such that $w_i > w_{i+1}$.  The \emph{descent set} $\text{des}(w)$ of a permutation $w$ is the set of descents of $w$. 
+  \begin{enumerate}[label = (\alph*)]
+      \item How many permutations in $S_{15}$ satisfy $\text{des}(w) \subseteq \{5, 10, 11\}$?
+      \item How many permutations in $S_{15}$ satisfy $\text{des}(w) = \{5, 10, 11\}$?
+  \end{enumerate}
+\end{prb}
+
+\begin{solution}
+\subsection*{Part (a)}
+We need to count permutations in $S_{15}$ whose descent set is contained in $\{5, 10, 11\}$. If $\text{des}(w) \subseteq \{5, 10, 11\}$, then the permutation can only have descents at positions 5, 10, and 11. This constraint implies that positions 1 through 5 must be ascending, so $w_1 < w_2 < w_3 < w_4 < w_5$. Similarly, positions 6 through 10 must be ascending with $w_6 < w_7 < w_8 < w_9 < w_{10}$. Position 11 stands alone as it may precede a descent. Finally, positions 12 through 15 must be ascending, giving us $w_{12} < w_{13} < w_{14} < w_{15}$.
+
+The key observation is that such permutations correspond to partitioning the set $\{1, 2, \ldots, 15\}$ into four blocks of sizes 5, 5, 1, and 4, respectively. Once we choose which numbers belong to each block, there is exactly one way to arrange them to satisfy our constraints: we place the numbers within each ascending block in increasing order. The first block corresponds to positions 1 through 5, the second block to positions 6 through 10, the third block contains only position 11, and the fourth block corresponds to positions 12 through 15.
+
+To construct such a permutation, we first choose 5 numbers from $\{1, \ldots, 15\}$ for the first block and place them in ascending order. From the remaining 10 numbers, we choose 5 for the second block and place them in ascending order. From the remaining 5 numbers, we choose 1 for the third block. The remaining 4 numbers go to the fourth block in ascending order.
+
+The number of ways to make these choices is given by the multinomial coefficient:
+\begin{equation*}
+\binom{15}{5,5,1,4} = \frac{15!}{5! \cdot 5! \cdot 1! \cdot 4!} = 3,783,780
+\end{equation*}
+
+\subsection*{Part (b)}
+
+For the descent set to equal $\{5, 10, 11\}$ exactly, we need all three positions to be descents and no other positions to be descents. We apply the inclusion-exclusion principle on the subsets of $\{5, 10, 11\}$.
+
+By inclusion-exclusion, the number of permutations with descent set exactly equal to $D = \{5, 10, 11\}$ is:
+\begin{equation*}
+|\{w : \text{des}(w) = D\}| = \sum_{S \subseteq D} (-1)^{|D|-|S|} \cdot |\{w : \text{des}(w) \subseteq S\}|
+\end{equation*}
+
+For each subset $S \subseteq \{5, 10, 11\}$, we need to count permutations with $\text{des}(w) \subseteq S$. When $S = \{5,10,11\}$, we have the case from part (a) with blocks of sizes $(5,5,1,4)$, giving $\binom{15}{5,5,1,4} = 3,783,780$ permutations.
+
+When $S = \{10,11\}$, positions 1 through 10 must be ascending, position 11 stands alone, and positions 12 through 15 are ascending. This gives blocks of sizes $(10,1,4)$, yielding $\binom{15}{10,1,4} = 15,015$ permutations. When $S = \{5,11\}$, we have ascending blocks at positions 1-5, 6-11, and 12-15, giving blocks of sizes $(5,6,4)$ and $\binom{15}{5,6,4} = 630,630$ permutations. When $S = \{5,10\}$, we get blocks of sizes $(5,5,5)$, yielding $\binom{15}{5,5,5} = 756,756$ permutations.
+
+For singleton subsets, when $S = \{11\}$, positions 1-11 are ascending and 12-15 are ascending, giving blocks $(11,4)$ and $\binom{15}{11,4} = 1,365$ permutations. When $S = \{10\}$, we have blocks $(10,5)$ giving $\binom{15}{10,5} = 3,003$ permutations. When $S = \{5\}$, we have blocks $(5,10)$ also giving $\binom{15}{5,10} = 3,003$ permutations.
+
+Finally, when $S = \emptyset$, the entire permutation must be ascending, giving exactly $\binom{15}{15} = 1$ permutation.
+
+Applying the inclusion-exclusion formula:
+\begin{align*}
+|\{w : \text{des}(w) = \{5,10,11\}\}| &= 3,783,780 - (15,015 + 630,630 + 756,756) \\
+&\quad + (1,365 + 3,003 + 3,003) - 1\\
+&= 3,783,780 - 1,402,401 + 7,371 - 1\\
+&= 2,388,749
+\end{align*}
+
+\end{solution}
+
+\end{document}

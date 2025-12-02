@@ -1,0 +1,289 @@
+\documentclass[12pt]{exam}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsthm, amsmath}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{clm}[thm]{Claim}
+
+\theoremstyle{definition}
+\newtheorem{prf}[thm]{Proof}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{qstn}[thm]{Question}
+\newtheorem{prb}[thm]{Problem}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{fct}[thm]{Facts}
+\setcounter{section}{-1}
+\usepackage{amsfonts, amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\printanswers
+
+\begin{document}
+This problem set is due on {\bf Tuesday, September 23 by midnight}. Submit your solutions on Gradescope. Include the names of everyone you worked with on this problem set. 
+
+\begin{prb}
+    Find an explicit formula for the sequence $a_n = 6a_{n-1}-12a_{n-2}+8a_{n-3}$ with initial conditions $a_0 = 0, a_1 = 1, a_2 = 1$.
+\end{prb}
+
+\begin{solution}
+   We solve the recurrence
+\[
+a_n = 6a_{n-1} - 12a_{n-2} + 8a_{n-3}, 
+\quad a_0=0,\ a_1=1,\ a_2=1.
+\]
+The characteristic polynomial is
+\[
+r^3 - 6r^2 + 12r - 8 = (r-2)^3.
+\]
+Hence the general solution is
+\[
+a_n = (\alpha + \beta n + \gamma n^2)\,2^n.
+\]
+Plugging in initial conditions:
+\[
+\begin{aligned}
+a_0=0 &\implies \alpha=0,\\
+a_1=1 &\implies (\beta+\gamma)2 = 1 \quad\Longrightarrow\quad \beta+\gamma = \tfrac12,\\
+a_2=1 &\implies (2\beta+4\gamma)4 = 1 \quad\Longrightarrow\quad 8\beta+16\gamma=1.
+\end{aligned}
+\]
+Solving, \(\gamma=-\tfrac{3}{8}\), \(\beta=\tfrac{7}{8}\). Thus
+\[
+\boxed{a_n = \Bigl(\tfrac{7}{8}n - \tfrac{3}{8}n^2\Bigr)2^n = \frac{n(7-3n)}{8}\,2^n.}
+\] 
+\end{solution}
+
+\begin{prb}
+    Let $\Delta$ denote the difference operator, which acts on terms of a sequence $(h_0,h_1,\dots)$ as $\Delta(h_n) = h_{n+1}-h_n$. 
+    \begin{enumerate}
+        \item[(a)] Prove for all $i, n \ge 0$ that
+    \[h_{n+i} = \sum_{j=0}^i \binom{i}{j} \Delta^j(h_n).\]
+        \item[(b)] Consider the recurrence relation $h_{n+k} = \sum_{i=1}^k a_i h_{n+k-i}$ and let $x_1,\dots, x_r$ denote the roots of the associated characteristic polynomial $x^k - a_1x^{k-1} - \cdots - a_k$. 
+        
+        Plugging in the expressions obtained in part (a) for each $h_{n+k-i}$ yields the \emph{difference equation} form of the recurrence relation:
+        \[\sum_{i=0}^k b_i \Delta^i(h_n)=0\]
+        for some coefficients $b_i$. Show that the roots of the polynomial $b_0x^k + b_1x^{k-1}+\cdots + b_k$ are given by $y_i=x_i-1$ for $1\le i\le r$.
+    \end{enumerate}
+\end{prb}
+
+\begin{solution}
+\paragraph{(a)} For all integers \(i\ge 0\),
+\[
+h_{n+i} \;=\; \sum_{j=0}^{i} \binom{i}{j}\,\Delta^{j} h_n .
+\]
+\emph{Proof.} We use induction on \(i\). The case \(i=0\) is \(h_n=\binom{0}{0}\Delta^0 h_n\), which is true. Suppose the identity holds for some \(i\). Then
+\[
+\begin{aligned}
+h_{n+(i+1)}
+&= h_{n+i} + \Delta h_{n+i}
+= \sum_{j=0}^{i} \binom{i}{j}\Delta^{j} h_n
+  + \sum_{j=0}^{i} \binom{i}{j}\Delta^{j+1} h_n \\
+&= \binom{i}{0}\Delta^{0} h_n
+  + \sum_{j=1}^{i}\!\Bigl(\binom{i}{j}+\binom{i}{j-1}\Bigr)\Delta^{j} h_n
+  + \binom{i}{i}\Delta^{i+1} h_n \\
+&= \sum_{j=0}^{i+1} \binom{i+1}{j}\,\Delta^{j} h_n,
+\end{aligned}
+\]
+using Pascal’s rule \(\binom{i}{j}+\binom{i}{j-1}=\binom{i+1}{j}\). This completes the induction. \qed
+
+\paragraph{(b)} Suppose \(h_n\) satisfies a linear homogeneous recurrence of order \(k\):
+\[
+h_{n+k} \;=\; a_1 h_{n+k-1}+\cdots+a_k h_n,
+\]
+with characteristic polynomial \(P(x)=x^k-a_1 x^{k-1}-\cdots-a_k\) and roots \(x_1,\dots,x_r\) (with multiplicity). For any \(x\in\C\) one checks directly that
+\[
+\Delta(x^n)=x^{n+1}-x^n=(x-1)x^n,
+\quad\text{and hence by induction}\quad
+\Delta^{j}(x^n)=(x-1)^j x^n\ \ (j\ge 0).
+\]
+Define the polynomial \(Q(y):=P(y+1)\). Then for each root \(x_i\) of \(P\),
+\[
+Q(\Delta)\bigl(x_i^{\,n}\bigr)
+\;=\;Q(x_i-1)\,x_i^{\,n}
+\;=\;P(x_i)\,x_i^{\,n}
+\;=\;0.
+\]
+Therefore every basic solution \(x_i^{\,n}\) (and hence every solution \(h_n\) of the recurrence by linearity) satisfies
+\[
+Q(\Delta)\,h_n
+\;=\; \bigl(\Delta^k + b_1 \Delta^{k-1} + \cdots + b_k\bigr) h_n \;=\; 0,
+\]
+where \(Q(y)=y^k+b_1 y^{k-1}+\cdots+b_k=P(y+1)\). In particular, the \emph{characteristic roots in the \(\Delta\)-form} are
+\[
+y_i \;=\; x_i - 1 \qquad (i=1,\dots,r),
+\]
+i.e., they are obtained from the original roots by subtracting \(1\).
+\qed
+\end{solution}
+
+\begin{prb}
+  Show that the number of nonnegative integer sequences $(a_1,\dots, a_n)$ such that for each $i$, $a_1+\cdots+a_i\ge i$ and $a_1+\cdots+a_n=n$ is a Catalan number. 
+\end{prb}
+
+\begin{solution}
+    We count \((a_1,\ldots,a_n)\in \mathbb{Z}_{\ge0}^n\) with \(\sum_{j=1}^i a_j \ge i\) for all \(i\) and total \(\sum_{j=1}^n a_j = n\).
+
+Build a lattice path by, for each \(i\), taking \(a_i\) up-steps \(U=(1,1)\) then one down-step \(D=(1,-1)\). The condition \(\sum_{j\le i}a_j \ge i\) ensures height never goes below \(0\). Conversely each Dyck path decomposes this way. Hence count \(=C_n\).
+
+\[
+\boxed{\# = C_n.}
+\]
+\end{solution}
+
+\begin{prb}
+  Show that the number of distinct terms in the expansion of $\prod_{i=1}^n (x_1+\cdots+x_i)$ is a Catalan number.
+\end{prb}
+
+\begin{solution}
+    We want the number of distinct monomials in
+\[
+P_n(x_1,\dots,x_n)=\prod_{i=1}^n(x_1+\cdots+x_i).
+\]
+Each monomial corresponds to an exponent vector \(a=(a_1,\dots,a_n)\) with \(\sum_{j=1}^n a_j=n\), where \(a_j\) counts how many times \(x_j\) is chosen.
+
+\medskip
+\noindent
+Among the first \(i\) factors, variables \(x_{i+1},x_{i+2},\dots\) are unavailable, so at least \(i\) choices must come from \(\{x_1,\dots,x_i\}\). Hence
+\[
+\sum_{j=1}^i a_j \ge i \qquad(1\le i\le n).
+\]
+
+\medskip
+\noindent
+If the inequalities hold, one can always assign the \(a_j\) copies of each \(x_j\) to the first \(j\) factors without running out of available slots: when processing variables from largest index down to \(1\), there are enough early factors remaining because the partial sums guarantee it.
+
+\noindent
+Exponent vectors satisfying
+\[
+a_j\ge 0,\qquad \sum a_j=n,\qquad \sum_{j\le i} a_j\ge i
+\]
+are exactly those counted in Problem~3, in bijection with Dyck paths of semilength \(n\). Therefore the number of distinct monomials is
+\[
+\boxed{C_n = \frac{1}{n+1}\binom{2n}{n}.}
+\]
+\end{solution}
+
+\begin{prb}
+    Show that the number of $n$-element multisets on $\{0,1,\dots, n\}$ whose elements sum to a multiple of $n+1$, including zero, is a Catalan number. For example: if $n=3$, there are five such multisets: $000, 013, 022, 112, 233$.
+\end{prb}
+
+\begin{solution}
+    An $n$-multiset from $\{0,1,\dots,n\}$ can be recorded by counts
+\[
+(m_0,m_1,\dots,m_n)\in\mathbb{Z}_{\ge 0}^{\,n+1},\qquad
+\sum_{j=0}^n m_j = n,
+\]
+and its total sum is $S=\sum_{j=0}^n j\,m_j$. We want how many such multisets have
+$S\equiv 0 \pmod{n+1}$.
+
+By stars and bars, the total number of $(m_0,\dots,m_n)$ with $\sum m_j=n$ is
+\[
+\binom{n+(n+1)-1}{n}=\binom{2n}{n}.
+\]
+
+Given any multiset, replace each element $j$ by $j+1$ (with wrap $n\mapsto 0$).
+Apply this repeatedly. Each application keeps the size $n$ and just relabels, so
+we still have a valid $n$-multiset from $\{0,\dots,n\}$.
+
+Let $S$ be the sum before the shift and $S'$ after one shift. Every element increases by $1$,
+so the sum goes up by $n$, except that each time an $n$ wraps to $0$ we subtract $(n+1)$,
+which is a multiple of $n+1$. Hence
+\[
+S' \equiv S + n \equiv S - 1 \pmod{n+1}.
+\]
+So each shift moves the residue of $S$ down by $1$ modulo $n+1$.
+
+If after $t$ shifts ($1\le t\le n$) we returned to the original multiset, then
+the residue would satisfy $S \equiv S - t \pmod{n+1}$, i.e.\ $t\equiv 0\pmod{n+1}$,
+which is impossible for $1\le t\le n$. Thus the $n+1$ multisets obtained by
+$0,1,2,\dots,n$ shifts are all different.
+
+From Step 2, as we apply $0,1,2,\dots,n$ shifts, the residues of the sums are
+\[
+S,\ S-1,\ S-2,\ \dots,\ S-n \pmod{n+1},
+\]
+which are exactly all $n+1$ residue classes once each. In particular, in this
+block of $n+1$ distinct multisets, there is exactly \emph{one} whose sum is
+$0 \pmod{n+1}$.
+
+All $n$-multisets split into disjoint blocks of size $n+1$ as above, and each
+block contributes exactly one multiset with sum $\equiv 0 \pmod{n+1}$. Therefore
+the answer is
+\[
+\frac{1}{n+1}\binom{2n}{n}
+\;=\;
+\boxed{\,C_n=\frac{1}{n+1}\binom{2n}{n}\,}.
+\]
+\end{solution}
+
+
+\noindent For the following two questions, $S_n$ denotes the set of all permutations of $\{1,2,\dots, n\}$.
+
+\begin{prb}
+    A permutation $w\in S_n$ is $231$-avoiding if there is no triple $i<j<k$ such that $w_k < w_i < w_j$. Show that the number of $231$-avoiding permutations is a Catalan number. 
+\end{prb}
+
+\begin{solution}
+    231-avoiding permutations in \(S_n\): put \(n\) at position \(k+1\). Then left/right sides must be 231-avoiding and left values $<$ right values. Hence
+\[
+A_n=\sum_{k=0}^{n-1} A_k A_{n-1-k}, \quad A_0=1.
+\]
+This is the Catalan recurrence; thus \(A_n=C_n\).
+\end{solution}
+
+\begin{prb}
+  A permutation $w\in S_n$ is $321$-avoiding if there is no triple $i<j<k$ such that $w_i > w_j > w_k$. Show that the number of $321$-avoiding permutations is a Catalan number. (Hint: one possible bijection associates Dyck paths to permutations $w$ by considering the permutation matrix $M_w$ which has 1's at $(i,w_i)$ and 0's elsewhere.)
+\end{prb}
+\begin{solution}
+We want to show that the number of $321$-avoiding permutations in $S_n$
+is the Catalan number $C_n$. The key fact is that these permutations are
+in bijection with Dyck paths of semilength $n$. Here is why.
+
+Any permutation $w\in S_n$ can be represented by an $n\times n$ grid with a single
+dot in each row $i$ at column $w_i$.  
+For example, $w=(2,3,1)$ in $S_3$ has dots at $(1,2)$, $(2,3)$, $(3,1)$.
+
+Draw a path from the top-left corner $(0,n)$ to the bottom-right corner $(n,0)$
+using only steps $E=(1,0)$ (right) and $S=(0,-1)$ (down).  
+Whenever you move right past a dot, the path \emph{must} go below it, since
+dots represent the permutation entries.
+
+If you stay \emph{as high as possible} while going from left to right
+without crossing any dot from above, you get a unique path associated with $w$.
+
+A $321$ pattern means there are indices $i<j<k$ with
+\[
+w_i > w_j > w_k.
+\]
+On the permutation grid this is a set of three dots forming a $3\times 3$
+square with dots on a descending diagonal from left to right.
+
+If such a pattern exists, the path that stays above all dots is \emph{forced}
+to dip strictly below the diagonal line $y=x$ at some point: the three dots
+block the path from staying on or above the diagonal.
+
+Conversely, if the path ever goes below the main diagonal $y=x$, then in the region
+where it first dips, one finds three dots making a $321$ pattern
+(one uses the fact that crossing below $y=x$ means there are more columns than rows
+remaining, forcing a descending triple).
+
+Hence:
+- $w$ avoids $321$ $\quad\Longleftrightarrow\quad$ the path never goes below $y=x$.
+
+But a path from $(0,n)$ to $(n,0)$ with $E$ and $S$ steps staying above $y=x$
+is exactly a \emph{Dyck path} of semilength $n$.
+
+The map $w \mapsto$ (path staying above all dots) is a bijection between
+$321$-avoiding permutations in $S_n$ and Dyck paths of semilength $n$.
+Since the number of such paths is the Catalan number
+\[
+C_n = \frac{1}{n+1}\binom{2n}{n},
+\]
+we conclude
+\[
+\boxed{\#\{w\in S_n : w \text{ avoids }321\} = C_n.}
+\]
+\end{solution}
+\end{document}

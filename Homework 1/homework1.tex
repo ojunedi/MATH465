@@ -1,0 +1,260 @@
+\documentclass[12pt]{exam}
+\usepackage[margin=1in]{geometry}
+% \usepackage{macros}
+\usepackage{amsthm}
+\usepackage{amsmath}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{clm}[thm]{Claim}
+
+\theoremstyle{definition}
+\newtheorem{prf}[thm]{Proof}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{qstn}[thm]{Question}
+\newtheorem{prb}[thm]{Problem}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{fct}[thm]{Facts}
+\setcounter{section}{-1}
+\usepackage{amsfonts, amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\printanswers
+
+\begin{document}
+
+This problem set is due on {\bf Tuesday, September 2 by midnight}. Submit your solutions on Gradescope. Include the names of everyone you worked with on this problem set.
+
+\begin{prb}
+  In how many ways can 7 people sit in a circle if two arrangements are considered the same whenever each person has the same neighbors?
+\end{prb}
+
+\begin{solution}
+    There is only one way for the first person to sit, because initially all the 
+    seats are identical. Now there are six people left so there are $6!$ ways for them to
+    arrange themselves, however since we are considering two arrangements to be the same
+    whenever each person has the same neighbors we must divide by 2. This can be thought of
+    as the clockwise and counterclockwise rotation for the same arrangement, giving us
+    $$
+    \frac{6!}{2} = \bf{360}
+    $$
+\end{solution}
+
+\begin{prb}
+  How many subsets of $\{1,\dots, 10\}$ contain at least one odd integer?
+\end{prb}
+
+\begin{solution}
+    To count how many subsets contain at least one odd integer we can count
+    how many subsets there are in total and subtract how many subsets
+    only contain even integers. There are $2^{10}$ subsets in total. The even integers are 
+    $\{2, 4, 6, 8, 10\}$ there are $2^5$ subsets of the even integers. 
+    Thus the number of subsets that contain at least one odd integer is 
+    $$
+    2^{10} - 2^{5} = \bf{922}
+    $$
+\end{solution}
+
+\begin{prb}
+  How many binary strings (sequence consisting only of $0$ and $1$) of length 12 have four 0's and eight 1's with no consecutive 0s?
+\end{prb}
+
+\begin{solution}
+    There are no consecutive zeroes, thus there must be at least a 1 in between each zero. 
+    Thus we consider $01010101$, we have 4 $1$'s left to place and there are 9 spots, thus
+    the total number of ways is 
+    $$\binom{9}{4} = \bf{126}$$
+\end{solution}
+
+\begin{prb}
+  How many functions $f:\{1,2,3,4,5\}\rightarrow\{1,2,3,4,5\}$ satisfy $|f^{-1}(i)|\le 2$ for each $i\in \{1,2,3,4,5\}$?
+\end{prb}
+
+\begin{solution}
+   All values in the domain must be mapped to something in the codomain. The size
+   of the preimage for each $i$ must be less than or equal to $2$, thus the five 
+   domain elements can be split up in three ways. 1 + 1 + 1 + 1 + 1, 2 + 1 + 1 + 1, 
+   and 2 + 2 + 1. \\
+   \underline{Case 1}: All elements in codomain are mapped hit (1 + 1 + 1 + 1 + 1) \\
+    Each element in the domain has a corresponding element in the codomain. There are 5
+    elements in each thus there are $5! = 120$ ways. \\
+    \underline{Case 2:} 4 elements in codomain are hit (2 + 1 + 1 + 1).
+    Two elements in domain will map to same output in codomain. First we choose the 4 
+    elements in the codomain there are $\binom{5}{4}$ ways to do so. Then out of these 4
+    choose which element has two corresponding inputs, $\binom{4}{1}$ ways. Next pick the
+    two values in the domain which map to the same element in the codomain, $\binom{5}{2}$,
+    then the remaining 3 elements are paired up with the remaining chosen elements; there 
+    are $3!$ ways. In total we get 
+    $$
+    \binom{5}{4}\binom{4}{1}\binom{5}{2} \cdot 3! = 1200
+    $$
+    \underline{Case 3}: 3 elements in codomain (2 + 2 + 1) \\
+    Choose 3 elts in codomain, $\binom{5}{3}$ ways. Then out of these three pick which 
+    element has a singleton as its input. Next choose $2$ pairs and a singleton from 
+    the domain $\frac{\binom{5}{2}\binom{3}{2}}{2}$, select first pair then second pair
+    and divide by 2 because we do not care about order. We already chose which element 
+    from codomain has singleton as its input, the two doubletons can be paired with the 
+    remaining two elemts from codomain in $2!$ ways. Thus
+    $$
+        \frac{1}{2}\binom{5}{3}\binom{3}{1}\binom{5}{2}\binom{3}{2}\cdot 2! = 900
+    $$ 
+
+    Adding the three cases gives a final result of $120 + 1200 + 900 = \bf{2200}$
+\end{solution}
+
+\begin{prb}
+  Let $a,b$ be positive integers. Find the number of ways to choose a function $f:\{1,\dots, a\} \rightarrow \{1,\dots, b\}$ along with a linear order on each preimage $f^{-1}(j)$.
+\end{prb}
+\begin{solution}
+    Observe that this is equivalent to partitioning the set 
+\(\{1,2,\dots,a\}\) into \(b\) (possibly empty) ordered blocks.
+To count this:
+
+\begin{enumerate}
+  \item First arrange all \(a\) elements in a line. There are \(a!\) ways.
+  \item Next insert \(b-1\) dividers into the \(a+b-1\) gaps to split the line into
+  \(b\) (possibly empty) consecutive segments. This can be done in
+  \(\binom{a+b-1}{b-1}\) ways.
+\end{enumerate}
+
+Each segment corresponds to a fiber \(f^{-1}(j)\), and the order within the
+segment gives the linear order on the fiber. Thus the total number of such
+functions with orders is
+$$
+a! \binom{a+b-1}{b-1}.
+$$
+\end{solution}
+
+\begin{prb}
+  Find the number of $m \times n$ matrices with entries belonging to $\{0,1\}$ satisfying the condition that every row and every column contains an odd number of $1$'s.  %(Hint: if you are stuck, first calculate the answer for small values of $m$ and $n$, and then try to guess the general formula.)
+\end{prb}
+
+\begin{solution}
+    Notice that if the parity of $m$ and $n$ are different, then no such matrices exist.
+    There are an odd number of 1's in the $m$ rows and in the $n$ columns. Without loss
+    of generality, if $m$ is odd then the total number of 1's in the matrix is odd. If $n$
+    is even, then the total number of 1's in the matrix is even. This is a contradiction. 
+    So if $m \not\equiv n \pmod{2}$ there are 0 such matrices. 
+    For the case when $m, n$ have the same parity.
+
+Let $A = (a_{ij}) \in \{0,1\}^{m \times n}$. We begin by choosing the 
+$(m-1)(n-1)$ entries in the top-left block 
+\[
+\{a_{ij} : 1 \leq i \leq m-1,\ 1 \leq j \leq n-1\}
+\]
+arbitrarily. There are $2^{(m-1)(n-1)}$ such choices.
+
+For each $1 \leq i \leq m-1$, the parity condition on row $i$ uniquely determines 
+the last-column entry:
+\[
+a_{i,n} \equiv 1 + \sum_{j=1}^{n-1} a_{ij} \pmod{2}.
+\]
+
+Similarly, for each $1 \leq j \leq n-1$, the parity condition on column $j$ uniquely determines 
+the last-row entry:
+\[
+a_{m,j} \equiv 1 + \sum_{i=1}^{m-1} a_{ij} \pmod{2}.
+\]
+
+At this point, all entries of $A$ are fixed except $a_{m,n}$. This entry must simultaneously 
+satisfy the parity conditions of both the last row and the last column. Namely,
+\[
+\begin{aligned}
+\text{(row $m$)} \quad 
+a_{m,n} &\equiv 1 + \sum_{j=1}^{n-1} a_{m,j} \\
+&\equiv 1 + \sum_{j=1}^{n-1}\Bigl(1 + \sum_{i=1}^{m-1} a_{ij}\Bigr) \\
+&\equiv n + \sum_{i=1}^{m-1} \sum_{j=1}^{n-1} a_{ij} \pmod{2},
+\\[1ex]
+\text{(column $n$)} \quad 
+a_{m,n} &\equiv 1 + \sum_{i=1}^{m-1} a_{i,n} \\
+&\equiv 1 + \sum_{i=1}^{m-1}\Bigl(1 + \sum_{j=1}^{n-1} a_{ij}\Bigr) \\
+&\equiv m + \sum_{i=1}^{m-1} \sum_{j=1}^{n-1} a_{ij} \pmod{2}.
+\end{aligned}
+\]
+
+These two requirements are consistent if and only if $m \equiv n \pmod{2}$, which 
+we are assuming. Hence there is a unique value of $a_{m,n}$ that satisfies both, 
+and the completion is well-defined.
+
+Thus each choice of the $(m-1)\times(n-1)$ block yields exactly one valid matrix. 
+Therefore, when $m \equiv n \pmod{2}$ the number of such matrices is
+\[
+2^{(m-1)(n-1)}.
+\]
+
+\medskip
+
+Combining with the previous case, we conclude that the total number of 
+$m \times n$ matrices with entries in $\{0,1\}$ such that each row and 
+column contains an odd number of 1's is
+\[
+\begin{cases}
+2^{(m-1)(n-1)}, & \text{if } m \equiv n \pmod{2}, \\[6pt]
+0, & \text{otherwise}.
+\end{cases}
+\]
+
+    
+\end{solution}
+
+\noindent For the following problems, recall that the the Fibonacci sequence $F_0, F_1, \dots$ satisfies  $$F_0=0, F_1=1, F_2=1, F_3=2, F_4=3 \text{ and}$$
+$$F_{n+2} = F_{n+1} + F_n.t$$
+The following formula may also be helpful which you may use without proof: $$F_{2n+2} = 3F_{2n} - F_{2n-2}.$$
+(We will see how to understand formulas like this in the future.)
+
+\begin{prb}
+  Show that the number $f(n)$ of length $n$ sequences $(a_1,\dots, a_n)$ where each $a_i\in\{0,1\}$ such that $a_1 \le a_2 \ge a_3 \le a_4 \ge \dots$ is equal to $F_{n+2}$.
+\end{prb}
+
+\begin{solution}
+    Let $A_n$ be the number of sequences of length $n$ ending in 0, and $B_n$ be the
+    number of sequences of length $n$ ending in 1. Then clearly $f(n) = A_n + B_n$
+    Consider two cases when $n$ is even and odd \\
+    \underline{Case 1:} $n$ is even \\
+    If $n$ is even the last inequality is $a_{n-1} \leq a_n$. We can split this into two
+    subcases depending on the value of $a_n$. If $a_n$ is 0, then $a_{n-1}$ is also 0, so
+    $A_n = A_{n-1}$. If $a_n = 1$, then $a_{n-1}$ can be either 0 or 1 so $B_n = f(n-1)$. \\
+    \underline{Case 2:} $n$ is odd \\
+    If $n$ is odd the last inequality is $a_{n-1} \geq a_n$. We can split this into two
+    subcases depending on the value of $a_n$. If $a_n$ is 0, then $a_{n-1} \geq 0$ so 
+    it can be either 0 or 1 and $A_n = f(n-1)$. If $a_n = 1$, then $a_{n-1} \geq 1$, so 
+    $a_{n-1} = 1$ and $B_n = B_{n-1}$.
+    \break  
+    When $n$ is even $f(n) = A_{n-1} + f(n-1)$, but $n-1$ is odd referring to case 2 we can see that $A_{n-1}
+    =f(n-2)$, so the recurrence becomes $f(n) = f(n-1) + f(n-2)$. When $n$ is odd, $f(n) = B_{n-1} + f(n-1)$,
+    however $n-1$ is even referring back to case 1 we can see that $B_{n-1} = f(n-2)$, thus our recurrence becomes
+    $f(n) = f(n-2) + f(n-1)$, in either case the recurrence is the same thus our final recurrence is $f(n) = f(n-1) + f(n-2)$
+    When $n=1$ there are 2 sequences $(0)$ and $(1)$, for $n=2$ there are 3 valid sequences; $(0,0)$, $(1,1)$, $(0,1)$. 
+    $f(1) = 2 = F_3$, and $f(2) = 3 = F_4$, from the above recurrence we can easily see that $f(n) = F_{n+2}$
+\end{solution}
+
+\begin{prb}
+  Show that the number $f(n)$ of length $n$ sequences $(a_1,\dots, a_n)$ where each $a_i\in\{0,1,2\}$ and such that $0$ is never directly followed by $1$ is equal to $F_{2n+2}$.
+\end{prb}
+
+\begin{solution}
+    Let $A_n$, $B_n$, and $C_n$ be sequences of length $n$ ending in $0$, $1$, and $2$ respectively. Clearly $f(n) =
+    A_n + B_n + C_n$. Consider how each sequence can end. If a sequence ends in a $0$ then a $0,1$, or $2$ can 
+    precede it thus $A_n = f(n-1)$. Likewise for a sequence ending in a $2$, so $C_n = f(n-1)$. However a sequence
+    ending in a $1$ cannot have a $0$ precede the last character, thus $B_n = B_{n-1} + C_{n-1} = B_{n-1} + f(n-2)$.
+    \begin{align*}
+        f(n) &= A_n + B_n + C_n \\
+             &= f(n-1) + B_{n-1} + f(n-2) + f(n-1) \\
+             &= 2f(n-1) + B_{n-1} + f(n-2) \\
+             &= 2f(n-1) + [f(n-1) - 2f(n-2)] + f(n-2) \\
+             &= 3f(n-1) - f(n-2)
+    \end{align*}
+    or equivalently
+    $$
+    f(n + 1) =  3f(n) - f(n-1)
+    $$
+    Note that $f(1) = 3 = F_4$ and $f(2) = 8 = F_6$, nine total possibilities for length 2 subtracting 1 for the invalid
+    $(0,1)$ sequence. Let $g(n)  = F_{2n+2}$, then 
+    $$
+    g(n+1) = F_{2n+4} = 3F_{2n+2} - F_{2n} = 3g(n) - g(n-1) 
+    $$
+    and $g(1) = 3$ and $g(2) = 8$ by definition, thus by induction over $n$ it is clear that $f(n) = g(n) = F_{2n+2}$
+\end{solution}
+
+\end{document}

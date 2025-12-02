@@ -1,0 +1,235 @@
+\documentclass[12pt]{exam}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsthm, amsmath}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{clm}[thm]{Claim}
+
+\theoremstyle{definition}
+\newtheorem{prf}[thm]{Proof}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{qstn}[thm]{Question}
+\newtheorem{prb}[thm]{Problem}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{fct}[thm]{Facts}
+\setcounter{section}{-1}
+\usepackage{amsfonts, amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\printanswers
+
+\begin{document}
+This homework is due on {\bf Tuesday, September 16 by midnight}. Submit your solutions on Gradescope. Include the names of everyone you worked with on this problem set. 
+
+\begin{prb}
+  Find an expression for the number of compositions of $n$ into odd parts. (That is, every part is an odd number, not that there are an odd number of parts.) 
+\end{prb}
+
+\begin{solution}
+Take a composition of $n$ into odd parts and inspect its last part.
+\begin{itemize}
+  \item If the last part is $1$, deleting it yields a composition of $n-1$ into odd parts. There are $a_{n-1}$ such compositions.
+  \item If the last part is at least $3$, subtract $2$ from that last part (which remains odd and positive). This bijects with a composition of $n-2$ into odd parts, giving $a_{n-2}$ such compositions.
+\end{itemize}
+These cases are disjoint and exhaustive, so for $n\ge 3$,
+\[
+a_n=a_{n-1}+a_{n-2}.
+\]
+The initial values are $a_1=1$ (only $1$) and $a_2=1$ (only $1+1$), hence
+$a_n=F_n$ by the Fibonacci recurrence.
+\end{solution}
+
+\begin{prb} 
+  Prove that the number of surjective functions $\{1,\dots, n\}\rightarrow\{1,\dots, k\}$ is equal to $k!S(n,k)$, where $S(n,k)$ is the Stirling number of the second kind.
+\end{prb}
+
+
+\begin{solution}
+A function $f:\{1,\dots,n\}\to\{1,\dots,k\}$ is surjective if every
+element of $\{1,\dots,k\}$ has a nonempty preimage. Equivalently, the
+domain $\{1,\dots,n\}$ is partitioned into $k$ nonempty subsets, where
+each subset consists of the elements that map to the same value under
+$f$. The number of such partitions of an $n$-element set into $k$ nonempty
+subsets is precisely the Stirling number of the second kind $S(n,k)$.
+Once these $k$ subsets are formed, we must assign them to the $k$
+distinct elements of the codomain $\{1,\dots,k\}$. Since the codomain
+elements are labeled, there are $k!$ ways to do this assignment.
+Therefore, the total number of surjective functions is
+\[
+k!\,S(n,k).
+\]:w
+\end{solution}
+
+\begin{prb}
+  Prove the following equation, where $S(n,k)$ is again the Stirling number of the second kind:
+  \[\sum_{n\ge k} S(n,k)x^n = \frac{x^k}{(1-x)(1-2x)\cdots(1-kx)}.\]
+\end{prb}
+
+
+
+\begin{solution}
+   Consider the recurrence for Stirling Numbers of the second kind. $S(n,k) = S(n-1,k-1) + kS(n-1,k)$. Multiplying through by $x^n$ and summing over
+   $n \geq k$ gets
+   $$
+    \sum_{n \geq k} S(n,k)x^n = \sum_{n \geq k} S(n-1,k-1)x^n + k \sum_{n \geq k} S(n-1,k)x^n
+   $$
+   Let $m = n -1$ and reindexing the two sums on the right hand side gives
+   $$
+    \sum_{n \geq k} S(n,k)x^n = x\sum_{m \geq k -1 } S(m,k-1)x^m + kx \sum_{m \geq k-1} S(m,k)x^m
+   $$
+   Denote $F_k(x) = \sum_{n \geq k} S(n,k)x^n$ then we have the recurrence relation
+   $$
+    F_k(x) = kxF_k(x) + xF_{k-1}(x) 
+   $$
+   solving for $F_k(x)$ results in 
+   $$
+    F_k(x) = \frac{x}{1-kx}F_{k-1}(x) 
+   $$ 
+  To get the closed form we will proceed by induction on $k$. Recall that
+$$
+F_k(x) \;=\; \sum_{n \geq k} S(n,k)x^n.
+$$
+For our base case $k=0$ we have
+$$
+F_0(x) = \sum_{n \geq 0} S(n,0)x^n.
+$$
+Since $S(0,0)=1$ and $S(n,0)=0$ for $n>0$, it follows that $F_0(x)=1$. This matches the claimed closed form
+$$
+F_0(x) = \frac{x^0}{\prod_{j=1}^{0}(1-jx)} = 1.
+$$
+Inductive step: Suppose that for some $k \geq 1$,
+\[
+F_{k-1}(x) = \frac{x^{k-1}}{(1-x)(1-2x)\cdots(1-(k-1)x)}.
+\]
+From the recurrence relation we derived,
+\[
+F_k(x) = \frac{x}{1-kx}\,F_{k-1}(x).
+\]
+Substituting the inductive hypothesis gives
+\begin{align*}
+F_k(x) &= \frac{x}{1-kx}\cdot \frac{x^{k-1}}{(1-x)(1-2x)\cdots(1-(k-1)x)} \\
+        &= \frac{x^k}{(1-x)(1-2x)\cdots(1-(k-1)x)(1-kx)}.
+\end{align*}
+Thus,
+\[
+F_k(x) = \frac{x^k}{\prod_{j=1}^{k}(1-jx)}.
+\]
+By induction, the closed form holds for all $k \geq 0$. 
+\end{solution} 
+
+\begin{prb}
+  Use the previous problem to establish the following formula for $S(n,k)$:
+  \[S(n,k) = \sum_{x_1+\cdots+x_k=n} 1^{x_1-1}2^{x_2-1}\cdots k^{x_k-1}\]
+  where the sum is over all compositions $x_1+\cdots+x_k=n$ of $n$ into $k$ parts. 
+\end{prb}
+
+\begin{solution}
+    Observe that 
+    $$
+    \frac{1}{1-jx} = \sum_{m_j \geq 0} (jx)^{m_j}  
+    $$
+    substituting into our expression from the previous problem yields
+    \begin{align*} 
+        \sum_{n\ge k} S(n,k)x^n = \frac{x^k}{\prod_{j=1}^k 1-jx} &= x^k \prod_{j=1}^k \sum_{m_j \geq 0} (jx)^{m_j} \\
+                                       &= \sum_{m_1, \dots, m_k \geq 0} \left(\prod_{j=1}^k j^{m_j}\right) x^{k + \sum m_j}
+    \end{align*}
+    We want to extract the coefficient on $x^n$. So we require that 
+    $$
+    n = k + (m_1 + \cdots m_k) \Rightarrow m_1 + \cdots + m_k = n -k 
+    $$
+    Let $x_j = m_j + 1$ then
+    $$
+    x_1 + \cdots + x_k = (m_1 + \cdots + m_k) + k = n -k+k = n 
+    $$
+    reindexing using this we arrive at
+    $$
+    \sum_{x_1 + \cdots x_k = n} \left(\prod_{j=1}^k j^{x_j - 1}\right)x^{\sum x_j} = \sum_{x_1 + \cdots x_k = n} \left(\prod_{j=1}^k j^{x_j - 1}\right)x^n
+    $$
+    thus we can see the coefficient on $x^n$ is precisely what we desired and
+  \[S(n,k) = \sum_{x_1+\cdots+x_k=n} 1^{x_1-1}2^{x_2-1}\cdots k^{x_k-1}\]
+\end{solution}
+
+\begin{prb}
+Solve the recurrence $a_n = 3a_{n-1}+a_{n-2} - 3a_{n-3}$ (for $n \ge 3$) with initial values $a_0 = 9, a_1 = 5$, and $a_2 = 25$.
+\end{prb}   
+
+
+\begin{solution}
+   The characteristic polynomial of the recurrence is $x^3 -3x^2 -x +3$ which factors as $(x-1)(x+1)(x-3)$ this has three roots $1, -1, 3$. Each root provides a
+   solution namely, $1^n = 1$, $(-1)^n$, and $3^n$. To find the general solution we take the linear combination of these to get 
+   $$
+    a_n = c_13^n + c_2(-1)^n + c_3 
+   $$
+   using the three initial conditions gives three equations
+   $$
+    9 = c_1 + c_2 + c_3 
+   $$
+   $$
+    5 = 3c_1 - c_2 + c_3 
+   $$
+   $$
+    25 = 9c_1 + c_2 + c_3 
+   $$
+   solving this system of equations gives $c_1 = 2$, $c_2 = 4$, and $c_3 = 3$. Thus our particular solution is 
+   $$
+    a_n = 2\cdot3^n + 4\cdot(-1)^n + 3 
+   $$
+\end{solution}
+
+\begin{prb}
+    Find the generating function of the sequence $a_n = 1\cdot 9^n - 7\cdot6^n$
+\end{prb}
+
+
+\begin{solution}
+   \begin{align*}
+      G(x) &= \sum_{n \geq 0} a_nx^n \\
+      &= \sum_{n \geq 0} (9^n - 7 \cdot 6^n)x^n \\
+      &= \sum_{n \geq 0} (9x)^n - 7\sum_{n \geq 0} (6x)^n \\
+     &= \frac{1}{1-9x} - \frac{7}{1-6x} \\
+     &= \frac{57x-6}{(1-9x)(1-6x)}
+   \end{align*}
+\end{solution}
+
+
+
+\begin{prb}
+Find a recurrence and a closed formula for the number of ways to tile a $2 \times n$ checkerboard with $1 \times 1$ tiles and L-shaped tiles (where the L-shaped tiles cover 3 squares). The L-shaped tiles can be in any orientation.
+\end{prb}
+
+
+\begin{solution}
+   Let $a_n$ denote the number of tilings of a $2\times n$ board using $1\times 1$ tiles and L-shaped trominoes (covering three cells) in any orientation. It is convenient to introduce an auxiliary sequence $b_n$, the number of tilings of a $2\times n$ board whose first column has exactly one cell missing (top or bottom; by symmetry these counts are equal). We read a tiling from the left edge. If the board is full, there are two ways to begin. Either we place two $1\times 1$ tiles in the first column, which leaves a full $2\times(n-1)$ board and contributes $a_{n-1}$, or we place an L-tromino covering both cells of the first column and one cell of the second column. There are two orientations of this latter move (with the foot up or down), and in either case the remaining shape is a defected $2\times(n-1)$ board, contributing $2\,b_{n-1}$. Thus
+$$
+a_n=a_{n-1}+2\,b_{n-1}.
+$$
+If the board starts with a single-cell defect, there are again two possibilities. We can fill the lone cell in the first column with a $1\times 1$ tile, which restores a full $2\times(n-1)$ board and contributes $a_{n-1}$. Otherwise, we place an L-tromino that uses the remaining cell of the first column together with both cells of the second column; the orientation is forced by the location of the defect, the move consumes two columns, and the remainder is a full $2\times(n-2)$ board, contributing $a_{n-2}$. Therefore
+$$
+b_n=a_{n-1}+a_{n-2}.
+$$
+Eliminating $b_{n-1}$ from the two relations gives, for $n\ge 3$,
+$$
+a_n=a_{n-1}+2a_{n-2}+2a_{n-3}.
+$$
+The initial values are $a_0=1$ for the empty board, $a_1=1$ since an L-tromino does not fit into a $2\times 1$ board, and $a_2=5$ because either all four cells are covered by unit squares (one way) or one L-tromino occupies three of the four cells and the remaining cell is covered by a unit square (four orientations of the L). These bases agree with the recurrence as one checks that $a_3=a_2+2a_1+2a_0=9$.
+
+For the generating function, let $A(x)=\sum_{n\ge 0}a_n x^n$. Multiplying the recurrence by $x^n$ and summing over $n\ge 3$ yields
+$$
+\sum_{n\ge 3}a_n x^n=\sum_{n\ge 3}a_{n-1}x^n+2\sum_{n\ge 3}a_{n-2}x^n+2\sum_{n\ge 3}a_{n-3}x^n.
+$$
+Rewriting each sum in terms of $A(x)$ and inserting $a_0=1$, $a_1=1$, $a_2=5$ gives
+$$
+A(x)-1-x-5x^2=x\big(A(x)-1-x\big)+2x^2\big(A(x)-1\big)+2x^3A(x),
+$$
+hence
+$$
+A(x)=\frac{1+x+2x^2}{1-x-2x^2-2x^3}.
+$$
+\hfill$\square$
+\end{solution}
+
+
+
+\end{document}

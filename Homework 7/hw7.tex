@@ -1,0 +1,240 @@
+\documentclass[12pt]{exam}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsthm}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\theoremstyle{definition}
+\newtheorem{prb}{Problem}
+\setcounter{section}{-1}
+
+\usepackage{amsfonts, amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\printanswers
+
+\begin{document}
+This problem set is due on {\bf Tuesday, October 28 by midnight}. Submit your solutions on Gradescope. Include the names of everyone you worked with on this problem set. 
+
+\begin{prb}
+    Prove that a tree with at least two vertices must have at least two leaves (recall that a leaf is a vertex $v$ with $\deg(v)=1$). 
+\end{prb}
+
+\begin{solution}
+    We proceed by induction. Base case $n=2$, the only tree is two vertices with a single edge between them, each one is a leaf thus
+    there are 2 leaves. Inductive hypothesis, assume a $k$ vertex tree has at least two leaves. Start with a $k$ vertex tree, by the
+    IH this has at least two leaves, call them $v_1$ and $v_2$. We add a vertex $w$ to the graph and add and edge between
+    $w$ and (WLOG) $v_1$, now $v_1$ has degree 2 since we added an edge, but $w$ has degree 1 and $v_2$ still has degree one since
+    it has been unaffected, thus we have a tree with $k+1$ vertices and at least two leaves ($w$ and $v_2$).
+\end{solution}
+
+\begin{prb}
+    Prove that any sequence $d_1\ge d_2\ge \dots \ge d_n$ of non-negative integers such that $d_1+\cdots+d_n$ is an even integer is the degree sequence of some graph (not necessarily simple).
+\end{prb}
+
+\begin{solution}
+    We want to construct this graph. Start with a graph with $n$ vertices labeled $v_1, v_2, \dots, v_n$ and no edges. For each $i$
+    if $d_i$ is even then add $d_i/2$ self loops to $v_i$, each self loop contributes degree 2 thus $v_i$ has degree 
+    $2 \left(\frac{d_i}{2}\right) = d_i$. If $d_i$ is odd add $\frac{d_i-1}{2}$ self loops thus it has degree $d_i - 1$. After this
+    process there will be an even number of vertices that do not have the required degree (i.e vertices that have $d_i -1$ degree),
+    pair them up and then draw an edge between them giving each one the desired degree. There will be an even number of these
+    vertices because the sum of the degrees of all vertices is even, thus there cannot be an odd number of vertices with odd degree
+    as this would lead to a contradiction.
+\end{solution}
+
+\begin{prb}
+    Give two non-isomorphic simple graphs having the same degree sequence, up to permutation. 
+\end{prb}
+
+\begin{solution}
+    \begin{tikzpicture}
+    % Draw vertices
+    \foreach \i in {1,...,6} {
+        \node[circle, draw, fill=black, inner sep=2pt] (\i) at ({60*\i}:2cm) {};
+    }
+    
+    % Draw edges
+    \foreach \i in {1,...,5} {
+        \pgfmathtruncatemacro{\next}{mod(\i, 6) + 1}
+        \draw[thick] (\i) -- (\next);
+    }
+    \draw[thick] (6) -- (1);
+    \node at (0, -6) {Graph 1: Hexagon};
+\end{tikzpicture}
+\hspace{2cm}
+% Graph 2: Two triangles
+\begin{tikzpicture}
+    % First triangle (top)
+    \node[circle, draw, fill=black, inner sep=2pt] (1) at (0, 1.5) {};
+    \node[circle, draw, fill=black, inner sep=2pt] (2) at (-1.3, -0.75) {};
+    \node[circle, draw, fill=black, inner sep=2pt] (3) at (1.3, -0.75) {};
+    
+    % \node at (0, 2) {$v_{1}$};
+    % \node at (-1.8, -0.75) {$v_{2}$};
+    % \node at (1.8, -0.75) {$v_{3}$};
+    
+    \draw[thick] (1) -- (2) -- (3) -- (1);
+    
+    % Second triangle (bottom) - coordinates calculated with y-4
+    \node[circle, draw, fill=black, inner sep=2pt] (4) at (0, -2.5) {};
+    \node[circle, draw, fill=black, inner sep=2pt] (5) at (-1.3, -4.75) {};
+    \node[circle, draw, fill=black, inner sep=2pt] (6) at (1.3, -4.75) {};
+    
+    % \node at (0, -2) {$v_{4}$};
+    % \node at (-1.8, -4.75) {$v_{5}$};
+    % \node at (1.8, -4.75) {$v_{6}$};
+    
+    \draw[thick] (4) -- (5) -- (6) -- (4);
+    
+    \node at (0, -6) {Graph 2: Two disjoint 3-cycles};
+\end{tikzpicture}
+\end{solution}
+
+\begin{prb}
+    Prove that a simple graph with $n$ vertices and at least $\frac{(n-1)(n-2)}{2}+1$ edges is connected. For every $n\ge 1$, find a graph with $\frac{(n-1)(n-2)}{2}$ edges that is disconnected.
+\end{prb}
+
+\begin{solution}
+    We will proceed by contradiction. Assume that a graph with $n$ vertices and at least $\frac{(n-1)(n-2)}{2}+1$ edges is disconnected.
+    Since our graph is disconnected, there must be at least two connected components. Consider the case with 2 connected components, one
+    with $k$ vertices and the other with $n-k$ vertices. If we maximize the number of edges in each component we get
+    $\frac{k(k-1)}{2}$ + $\frac{(n-k)(n-k-1)}{2}$, each component being fully connected, this is quadratic in $k$, an upward facing
+    parabola with vertex $k=n/2$, thus the maximum must occur at the endpoints since the vertex will be a min. Plugging in $1$ and $n-1$
+    we get a maximum of $\frac{(n-1)(n-2)}{2}$. This is a contradiction that our graph has at least $\frac{(n-1)(n-2)}{2}+1$.
+    We will now show that the result still holds if there are more than 2 connected components, we will do this by showing that 
+    more connected components leads to less edges and thus our result of the edges differing holds. This is equivalent to showing
+    that if you merge two connected components the maximum number of edges increases. Suppose we have components with sizes $a$ and $b$,
+    before merging component with $a$ vertices has at most $\frac{a(a-1)}{2}$ edges and component with $b$ vertices has at most 
+    $\frac{b(b-1}{2}$ edges, totaling $$\frac{a(a-1)}{2} + \frac{b(b-1)}{2}$$ after merging them into a component with $a+b$ vertices 
+    there are a maximum of $$
+    \binom{a+b}{2} = \frac{(a+b)(a+b-1)}{2}
+    $$ edges
+    \begin{align*} 
+        \frac{(a+b)(a+b-1)}{2} &> \frac{a(a-1)}{2} + \frac{b(b-1)}{2} \\
+        (a+b)(a+b-1) &> a(a-1) + b(b-1) \\
+        a^2 + 2ab + b^2 - a &- b > a^2 - a +b^2 -b \\
+        2ab &>0
+    \end{align*}
+    Since $a,b \geq 1$ (each component has at least one vertex), we have the result. This shows that merging the two components strictly
+    increases the number of maximum edges, so only considering the 2-component case is sufficient.
+    
+\end{solution} 
+
+\begin{prb}
+Let $G = (V,E)$ be a simple graph. The \emph{complement} is the graph $\bar G = (V, \bar E)$ where vertices $u$ and $v$ are connected by an edge in $\bar G$ if and only if $u$ and $v$ are not connected by an edge in $G$.
+
+\begin{enumerate}[label = (\alph*)]
+    \item Prove that if $G$ is a disconnected simple graph then $\bar G$ is connected.
+    \item Is it possible for both $G$ and $\bar G$ to be connected?
+\end{enumerate}
+\end{prb}
+
+\begin{solution}
+    \begin{enumerate}[label = (\alph*)]
+        \item If $u$ and $v$ are  not connected in $G$, then by construction in 
+        $\bar G$ they will be connected by an edge. Now consider two vertices
+        $u, v$ in $G$ that are connected, in $\bar G$ all edges between them will be 
+        removed. However since they are connected, they must be within the same 
+        connected component, $G$ is disconnected thus there are at least 2 
+        connected components. Consider a vertex $w$ in a connected component different
+        than the one $u$ and $v$ reside in. $u$ and $w$ and $v$ and $w$ are disconnected
+        in $G$ thus in $\bar G$ there will be edges between them thus to get from 
+        $u$ to $v$ we can follow $u \to w \to v$
+        \item Yes consider a graph on four vertices labeled $V = (v_1, v_2, v_3, v_4)$ 
+        with edges $E = \{(v_1, v_2), (v_2, v_3), (v_3, v_4)\}$. The complement
+       $\bar E = \{(v_1, v_3), (v_1, v_4), (v_2, v_4)\}$. Both of these graphs are
+       connected. 
+    \end{enumerate} 
+\end{solution}
+
+
+
+Let $G = (V,E)$ be a connected graph. A \emph{spanning tree} of $G$ is a subgraph $T = (V,E'\subset E)$ that is also a tree. 
+
+\begin{prb}
+Let $G = (V,E)$ be a connected graph with at least 2 edges and let $T = (V,E')$ be a spanning tree of $G$. Prove that if $e \in E - E'$ then there exists an edge $e' \in E'$ such that $(V, E' - \{e'\} \cup \{e\})$ is a spanning tree of $G$.
+\end{prb}
+
+\begin{solution}
+   Let $e = \{u, v\}$ be an edge in $E - E'$, that is, an edge of $G$ that is not in the spanning tree $T$. Since $T = (V, E')$ is a spanning tree, it is a connected acyclic graph that contains all vertices of $G$. In particular, because $T$ is connected, there must exist a unique path in $T$ from $u$ to $v$. We denote this path by $P$.
+
+Now consider what happens when we add the edge $e = \{u, v\}$ to the tree $T$. The resulting graph $(V, E' \cup \{e\})$ contains the original path $P$ from $u$ to $v$ along with the additional edge $e$ that directly connects $u$ and $v$. These two paths together form a cycle $C$. Specifically, the cycle $C$ consists of the path $P$ from $u$ to $v$ in $T$, together with the edge $e$ returning from $v$ to $u$.
+
+Since $T$ is a tree on $n = |V|$ vertices, it contains exactly $n - 1$ edges. The path $P$ in $T$ from $u$ to $v$ contains at least one edge, as $u$ and $v$ are distinct vertices connected by a path in a tree. Let $e' = \{x, y\}$ be any edge on this path $P$. We will show that removing $e'$ from $E'$ and adding $e$ produces a new spanning tree.
+
+Consider the graph $T' = (V, E' - \{e'\} \cup \{e\})$. We must verify that $T'$ is a spanning tree, which requires showing that $T'$ is both connected and acyclic, and that it spans all vertices of $G$.
+
+First, we observe that $T'$ spans all vertices of $G$ because we have not removed or added any vertices, only exchanged edges. The vertex set remains $V$.
+
+Next, we show that $T'$ is acyclic. Suppose for the sake of contradiction that $T'$ contains a cycle $C'$. Since $T$ was acyclic, this cycle $C'$ must use the newly added edge $e$. However, since $T'$ contains $e$ and we removed exactly one edge $e'$ from the unique cycle $C$ that was formed by adding $e$ to $T$, the resulting graph cannot contain a cycle. More precisely, the edge $e'$ was on the cycle $C$, so removing $e'$ breaks this cycle. Any other cycle in $T'$ would have to be a cycle already present in $T$, but $T$ is acyclic. Therefore, $T'$ contains no cycles.
+
+Finally, we show that $T'$ is connected. The edge $e'$ that we removed lies on the path $P$ from $u$ to $v$ in $T$. Removing $e' = \{x, y\}$ from $T$ would disconnect the tree into exactly two connected components, one containing $x$ and one containing $y$. Moreover, since $e'$ lies on the path from $u$ to $v$, one of these components must contain $u$ and the other must contain $v$. Without loss of generality, suppose $u$ is in the component containing $x$ and $v$ is in the component containing $y$. When we add the edge $e = \{u, v\}$ to the graph $T - \{e'\}$, we are connecting a vertex from one component to a vertex from the other component, thereby reconnecting the two components into a single connected graph. Thus $T'$ is connected.
+
+Since $T'$ is connected, acyclic, and spans all vertices of $G$, we conclude that $T'$ is a spanning tree of $G$. Furthermore, $T'$ has the required form $(V, E' - \{e'\} \cup \{e\})$ where $e' \in E'$ and $e \in E - E'$. This completes the proof.
+\end{solution}
+
+\begin{prb}
+    An \emph{automorphism} of a graph \( G \) is an isomorphism between \( G \) and itself. How many automorphisms do the following graphs have?
+
+\begin{enumerate}
+    \item[(a)] The complete graph \( K_n \) on \( n \) vertices.
+    \item[(b)] The cycle \( C_n \) on \( n \) vertices.
+    \item[(c)] The path \( P_n \) on \( n \) vertices.
+\end{enumerate}
+\end{prb}
+
+\begin{solution}
+   \begin{enumerate}[label = (\alph*)]
+       \item 
+        An automorphism of $K_n$ is a bijection $\varphi: V \to V$ that preserves adjacency. In the complete graph $K_n$, every pair of distinct vertices is adjacent. Therefore, for any bijection $\varphi: V \to V$, if $\{u, v\}$ is an edge where $u \neq v$, then $\{\varphi(u), \varphi(v)\}$ must also be an edge. Since all pairs of distinct vertices form edges in $K_n$, this adjacency-preserving condition is automatically satisfied for any bijection.
+        
+        Consequently, every permutation of the $n$ vertices defines an automorphism of $K_n$. Since the number of permutations of $n$ elements is $n!$, we conclude that $K_n$ has exactly $n!$ automorphisms.
+    \item 
+      Label the vertices of $C_n$ as $v_0, v_1, \ldots, v_{n-1}$ in order around the cycle, with edges $\{v_i, v_{i+1}\}$ for $i = 0, 1, \ldots, n-2$ and the edge $\{v_{n-1}, v_0\}$ completing the cycle. An automorphism of $C_n$ must preserve the cyclic structure of the graph.
+
+The automorphisms of $C_n$ correspond to the symmetries of a regular $n$-gon and form the dihedral group $D_n$. There are two types of automorphisms. First, we have rotational automorphisms. For each $k \in \{0, 1, \ldots, n-1\}$, we can define a rotation by $k$ positions that maps $v_i \mapsto v_{(i+k) \bmod n}$. This mapping preserves adjacency because if vertices $v_i$ and $v_{i+1}$ are adjacent in the original cycle, then vertices $v_{(i+k) \bmod n}$ and $v_{(i+k+1) \bmod n}$ are also adjacent. There are $n$ such rotational automorphisms, including the identity when $k = 0$.
+
+Second, we have reflection automorphisms. A reflection reverses the direction of traversal around the cycle. For instance, we can reflect through an axis passing through vertex $v_0$, mapping $v_i \mapsto v_{-i \bmod n}$. More generally, for each of the $n$ possible choices of axis (either through vertices or through edge midpoints, depending on whether $n$ is odd or even), we obtain a distinct reflection. Each such reflection is an automorphism because it preserves the cycle structure, merely reversing the orientation.
+
+The total number of automorphisms is therefore $n$ rotations plus $n$ reflections, giving us $2n$ automorphisms in total. These automorphisms form the dihedral group $D_n$ of order $2n$.  
+\item 
+    Label the vertices of $P_n$ as $v_1, v_2, \ldots, v_n$ in order along the path, with edges $\{v_i, v_{i+1}\}$ for $i = 1, 2, \ldots, n-1$.
+
+For the case $n = 1$, the path consists of a single vertex with no edges. The only automorphism is the identity map, so there is exactly $1$ automorphism.
+
+For $n \geq 2$, we observe that the path $P_n$ has two endpoints, namely $v_1$ and $v_n$, each with degree $1$. If $n \geq 3$, then all interior vertices have degree $2$. Since an automorphism must preserve vertex degrees, any automorphism must map vertices of degree $1$ to vertices of degree $1$, and vertices of degree $2$ to vertices of degree $2$. Therefore, the endpoints $v_1$ and $v_n$ must map to the set $\{v_1, v_n\}$.
+
+There are exactly two possibilities for an automorphism. The first is the identity automorphism, which maps $v_i \mapsto v_i$ for all $i$. The second is the reflection automorphism, which maps $v_i \mapsto v_{n+1-i}$ for all $i$. This reflection reverses the path by swapping $v_1$ with $v_n$, $v_2$ with $v_{n-1}$, and so on. We can verify that this reflection preserves adjacency: if $\{v_i, v_{i+1}\}$ is an edge, then it is mapped to $\{v_{n+1-i}, v_{n-i}\}$, which equals $\{v_{n-i}, v_{n+1-i}\}$ and is indeed an edge in $P_n$.
+
+These are the only two automorphisms of $P_n$ for $n \geq 2$. Once we determine where the endpoints are mapped (either they remain fixed or they are swapped), the images of all other vertices are uniquely determined by the requirement that adjacency must be preserved along the path. Therefore, $P_n$ has exactly $2$ automorphisms when $n \geq 2$.
+
+
+   \end{enumerate} 
+\end{solution}
+
+\begin{prb}
+    Let $G= (V,E)$ be a simple graph and let $A$ be its adjacency matrix. Prove that the $(i,j)$-th entry of $A^n$ is the number of walks from $v_i$ to $v_j$ of length $n$.
+\end{prb}
+\begin{solution}
+    
+        We proceed by induction on $n$. For the base case where $n = 1$, we observe that $A^1 = A$ is simply the adjacency matrix itself. The $(i,j)$-th entry of $A$ is defined to be $1$ if there is an edge between $v_i$ and $v_j$, and $0$ otherwise. A walk of length $1$ from $v_i$ to $v_j$ is precisely a single edge connecting these two vertices. Therefore, when there exists an edge between $v_i$ and $v_j$, there is exactly one walk of length $1$ between them, and when no such edge exists, there are zero walks of length $1$. Thus $A^1$ correctly counts the number of walks of length $1$ between any pair of vertices.
+
+For the inductive hypothesis, we assume that for some $k \geq 1$, the $(i,j)$-th entry of $A^k$ equals the number of walks of length $k$ from $v_i$ to $v_j$. We must now prove that the statement holds for $n = k + 1$.
+
+By the definition of matrix multiplication, we have $A^{k+1} = A^k \cdot A$. The $(i,j)$-th entry of $A^{k+1}$ is therefore given by
+\[
+(A^{k+1})_{ij} = \sum_{\ell=1}^{|V|} (A^k)_{i\ell} \cdot A_{\ell j}.
+\]
+
+Applying the inductive hypothesis, we know that $(A^k)_{i\ell}$ equals the number of walks of length $k$ from $v_i$ to $v_\ell$. Furthermore, $A_{\ell j}$ equals $1$ if there is an edge from $v_\ell$ to $v_j$, and equals $0$ otherwise. Consequently, the sum can be interpreted as
+\[
+(A^{k+1})_{ij} = \sum_{\ell=1}^{|V|} (\text{number of walks of length } k \text{ from } v_i \text{ to } v_\ell) \times (\text{indicator of edge from } v_\ell \text{ to } v_j).
+\]
+
+To understand why this counts walks of length $k+1$, we observe that any walk of length $k+1$ from $v_i$ to $v_j$ must consist of a walk of length $k$ from $v_i$ to some intermediate vertex $v_\ell$, followed by a single edge from $v_\ell$ to $v_j$. The summation accounts for all possible choices of such intermediate vertices. For each vertex $v_\ell$ that is adjacent to $v_j$, we count all the walks of length $k$ that end at $v_\ell$ and then extend them by the edge to $v_j$. For vertices $v_\ell$ that are not adjacent to $v_j$, the term $A_{\ell j} = 0$ ensures that these do not contribute to the count. Therefore, the sum over all intermediate vertices $v_\ell$ gives precisely the total number of walks of length $k+1$ from $v_i$ to $v_j$.
+
+By the principle of mathematical induction, we conclude that for all $n \geq 1$, the $(i,j)$-th entry of $A^n$ equals the number of walks of length $n$ from $v_i$ to $v_j$.
+
+\end{solution}
+
+
+\end{document}

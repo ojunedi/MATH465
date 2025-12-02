@@ -1,0 +1,259 @@
+\documentclass[12pt]{exam}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsthm}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\theoremstyle{definition}
+\newtheorem{prb}{Problem}
+\setcounter{section}{-1}
+
+\usepackage{amsfonts, amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\printanswers
+
+\begin{document}
+This homework is due on {\bf Tuesday, November 25 by midnight}. Submit your solutions on Gradescope. Include the names of everyone you worked with on this problem set. 
+
+\begin{prb}
+ Six applicants, \( A, B, C, D, E, F \), apply for eight different jobs, \( J_1, J_2, \dots, J_{10} \). Each applicant applies to all eight jobs. However, each job has a limited list of applicants that they are willing to accept, as shown in the table below:
+
+\begin{center}
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{Job} & \textbf{Accepted Applicants} \\ 
+        \hline
+        \( J_1 \) & A, C, E  \\ \hline
+        \( J_2 \) & C, F, B \\ \hline
+        \( J_3 \) & B, D, E \\ \hline
+        \( J_4 \) & B, D \\ \hline
+        \( J_5 \) & B, E \\ \hline
+        \( J_6 \) & B \\ \hline
+        \( J_7 \) & B, D, E \\ \hline
+        \( J_8 \) & D, E \\ \hline
+    \end{tabular}
+\end{center}
+\bigskip
+
+Each applicant can be assigned at most one job. Determine the maximum number of positions that can be filled and justify your answer.
+
+\end{prb}
+
+\begin{solution}
+   Model this as a bipartite graph $G = (\{A,B,C,D,E,F\} \cup \{J_1,\ldots,J_8\}, E)$ where edges represent acceptable assignments. We seek a maximum matching.
+
+\textbf{Finding the matching:} Observe that $J_6$ only accepts $B$, so any maximum matching must assign $B \to J_6$. After removing $B$ from consideration, $J_4$ only has $D$ remaining, so we assign $D \to J_4$. Similarly, after removing $D$, $J_5$ only has $E$ left, forcing $E \to J_5$. At this point, jobs $J_3, J_7, J_8$ have no remaining candidates since they only accepted from $\{B, D, E\}$. The remaining applicants $A, C, F$ can fill $J_1$ and $J_2$, so we assign $A \to J_1$ and $C \to J_2$. This yields a matching of size 5:
+\[
+B \to J_6, \quad D \to J_4, \quad E \to J_5, \quad A \to J_1, \quad C \to J_2
+\]
+
+\textbf{Optimality:} To show this is maximum, we exhibit a vertex cover of equal size. The set $C = \{B, D, E, J_1, J_2\}$ has size 5. Every edge incident to $J_3, J_4, J_5, J_6, J_7, J_8$ has an endpoint in $\{B, D, E\}$ since these jobs only accept applicants from that set. Edges incident to $J_1$ and $J_2$ are covered since $J_1, J_2 \in C$. Thus $C$ is a valid vertex cover, and by K\"onig's theorem, $\max|\text{matching}| = \min|\text{vertex cover}| = 5$. 
+\end{solution}
+
+
+\begin{prb}
+A standard deck of 52 cards (where each card is classified by one of four different suits and thirteen different ranks) is shuffled and then dealt into 13 piles of 4 cards each. Prove that it is always possible to pick 13 cards, 1 from each pile, so that all 13 ranks are in the 13 cards selected.
+\end{prb}
+
+\begin{solution}
+   We model this as a bipartite graph $G = (P \cup R, E)$ where $P = \{P_1, \ldots, P_{13}\}$ is the set of piles, $R = \{1, 2, \ldots, 13\}$ is the set of ranks, and we draw an edge between pile $P_i$ and rank $r$ if pile $P_i$ contains at least one card of rank $r$. We seek a perfect matching from $P$ to $R$, which by Hall's theorem exists if and only if $|N(S)| \geq |S|$ for every subset $S \subseteq P$.
+
+Suppose for contradiction that Hall's condition fails. Then there exists some $S \subseteq P$ with $|N(S)| < |S|$. Let $|S| = k$, so the $k$ piles in $S$ collectively contain cards from at most $k-1$ ranks. Since each pile has 4 cards, the piles in $S$ contain $4k$ cards total. However, there are only 4 cards of each rank in the deck, so $k-1$ ranks account for at most $4(k-1) = 4k - 4$ cards. This is a contradiction since $4k > 4k - 4$.
+
+Therefore Hall's condition holds, a perfect matching exists, and we can always select 13 cards (one from each pile) representing all 13 ranks.
+\end{solution}
+
+For a poset $P$, we use $\le, \preceq,$ and $\preceq_P$ as its poset relation, depending on context.
+
+\begin{prb}
+Let $P = \{(i,j) \in \mathbb Z \times \mathbb Z \mid 1 \le i \le m, 1 \le j \le n\}$ with $(i,j) \le (i',j')$ if and only if $i \le i'$ and $j \le j'$. How many maximal chains does $P$ have?
+\end{prb}
+
+\begin{solution}
+    The poset $P$ is the product of two chains, forming an $m \times n$ grid where $(1,1)$ is the minimum and $(m,n)$ is the maximum. A maximal chain starts at $(1,1)$ and ends at $(m,n)$, moving at each step either right (increasing the first coordinate by 1) or up (increasing the second coordinate by 1).
+
+To travel from $(1,1)$ to $(m,n)$, we must make exactly $m-1$ rightward steps and $n-1$ upward steps, for a total of $(m-1)+(n-1) = m+n-2$ steps. A maximal chain is uniquely determined by choosing which of these $m+n-2$ steps are rightward moves (the remaining steps are forced to be upward moves).
+
+Therefore the number of maximal chains is
+\[
+\binom{m+n-2}{m-1} = \binom{m+n-2}{n-1}.
+\]
+\end{solution}
+
+
+\begin{prb}
+Let $P$ be as in the previous problem.  How many antichains (not necessarily maximal) does $P$ have? 
+\end{prb}
+
+
+\begin{solution}
+   
+We establish a bijection between antichains in $P$ and lattice paths from $(0,0)$ to $(m,n)$ using steps $R = (1,0)$ and $U = (0,1)$.
+
+Given an antichain $A \subseteq P$, construct a path as follows. Reading from left to right across columns $i = 1, 2, \ldots, m$: if column $i$ contains an element of $A$, say $(i,j) \in A$, take $j$ up-steps followed by a right-step. If column $i$ contains no element of $A$, just take a right-step. After processing all columns, take any remaining up-steps to reach height $n$. The antichain condition ensures this is well-defined: if $(i,j)$ and $(i',j')$ are both in $A$ with $i < i'$, then $j > j'$ (otherwise they'd be comparable), so the path never needs to ``go back down.''
+
+Conversely, given a path from $(0,0)$ to $(m,n)$, define an antichain as follows. For each right-step from $(i-1, j)$ to $(i, j)$ that is immediately preceded by an up-step (or is at height $j > 0$ after at least one up-step in column $i$), include $(i,j)$ in $A$. More simply: for each column $i$, if the path reaches some height $j$ before stepping right into column $i$, and $j \geq 1$, include $(i,j)$ if the right-step is preceded by an up-step. This construction identifies each path with a unique antichain.
+
+The number of such lattice paths is $\binom{m+n}{n}$, so the number of antichains in $P$ is
+\[
+\binom{m+n}{n} = \binom{m+n}{m}.
+\]
+\end{solution}
+
+Let $P$ be a poset on $n$ elements. A \emph{linear extension} of $P$ is a bijection $f:P \to \{1, \dots, n\}$ such that if $i \preceq_P j$ then $f(i) \le_{\mathbb Z} f(j)$. Equivalently, a word $w = w_1\dots w_n$ using each of the elements of $P$ once each such that $w_i \le_{P} w_j \Rightarrow i \preceq_{\mathbb Z} j.$ For example, the ``N-shaped'' poset below has 5 linear extensions: 1234, 1243, 2134, 2143, 2413. 
+\begin{center} \begin{tikzpicture}
+    % Define the N-shaped poset
+    \node (a) at (0,0) {1};
+    \node (b) at (0, 1.5) {3};
+    \node (c) at (2,0) {2};
+    \node (d) at (2,1.5) {4};
+    
+    % Draw the edges
+    \draw (a) -- (b);
+    \draw (b) -- (c);
+    \draw (c) -- (d);
+\end{tikzpicture}
+
+\end{center}
+
+
+\begin{prb}
+
+Find a formula for the number of linear extensions of $n$ disjoint chains of height 2. The case of $n = 6$ is shown below.
+
+\begin{center}
+\begin{tikzpicture}
+    % Define the chains
+    \foreach \x in {0,1,2,3,4,5} {
+        \node (a\x) at (\x*2,0) {\pgfmathparse{int(2*\x+1)}\pgfmathresult};
+        \node (b\x) at (\x*2,1.5) {\pgfmathparse{int(2*\x+2)}\pgfmathresult};
+        \draw (a\x) -- (b\x);
+    }
+\end{tikzpicture}
+\end{center}
+    
+\end{prb}
+
+\begin{solution}
+   Let $P$ be the poset consisting of $n$ disjoint chains, each of height 2 (i.e., each chain has 2 elements). Label the chains $C_1, \ldots, C_n$ where $C_i = \{a_i < b_i\}$. The poset has $2n$ elements total.
+
+A linear extension is a permutation of all $2n$ elements such that $a_i$ appears before $b_i$ for each $i$. We count these as follows.
+
+First, choose which $n$ of the $2n$ positions will hold the ``bottom'' elements $a_1, \ldots, a_n$. This can be done in $\binom{2n}{n}$ ways. The remaining $n$ positions hold $b_1, \ldots, b_n$.
+
+However, not every such choice works: we need $a_i$ to appear before $b_i$ for each $i$. Once we fix which positions are for $a$'s and which are for $b$'s, we must pair them correctly. Given the $n$ chosen ``bottom'' positions $p_1 < p_2 < \cdots < p_n$ and the $n$ ``top'' positions $q_1 < q_2 < \cdots < q_n$, we can assign chains to position-pairs in $n!$ ways: chain $C_i$ gets assigned to some pair $(p_j, q_k)$ with $p_j < q_k$.
+
+Alternatively, think of it directly: we are interleaving $n$ chains of length 2. Imagine building the sequence left to right. We choose a permutation of the $2n$ elements such that within each chain, the bottom comes first. The total number of permutations is $(2n)!$, and for each chain, exactly half the arrangements have $a_i$ before $b_i$. Since the $n$ chains are independent, the number of valid linear extensions is
+\[
+\frac{(2n)!}{2^n}.
+\] 
+\end{solution}
+
+
+\begin{prb}
+
+An \emph{order ideal} of a poset $P$ is a (possibly empty) subset $I \subseteq P$ such that for all $x \in P$ and $y \in I$, if $x \preceq_P y$ then $x \in I$. (These are sometimes called \emph{downward closed} sets.) Let $J(P)$ be the set of order ideals of $P$. We put a poset structure on $J(P)$ by inclusion, i.e. $I_1 \preceq I_2$ if and only if $I_1 \subseteq I_2$.
+
+Draw the Hasse diagram of the poset of order ideals of the ``N-shaped'' poset (defined on the previous page).
+\end{prb}
+\begin{solution}
+   Recall the N-shaped poset has elements $\{1, 2, 3, 4\}$ with relations $1 < 3$, $2 < 3$, and $2 < 4$. An order ideal is a downward closed set: if $y \in I$ and $x \leq y$, then $x \in I$.
+
+The order ideals of the N-shaped poset are:
+\begin{align*}
+I_0 &= \emptyset \\
+I_1 &= \{1\} \\
+I_2 &= \{2\} \\
+I_3 &= \{1, 2\} \\
+I_4 &= \{1, 2, 3\} \\
+I_5 &= \{2, 4\} \\
+I_6 &= \{1, 2, 4\} \\
+I_7 &= \{1, 2, 3, 4\}
+\end{align*}
+
+To verify these are all valid: $\{1\}$ is closed since 1 is minimal. $\{2\}$ is closed since 2 is minimal. Any ideal containing 3 must contain both 1 and 2. Any ideal containing 4 must contain 2. Sets like $\{1, 4\}$ or $\{3\}$ are not ideals since they violate downward closure.
+
+The Hasse diagram of $J(P)$ ordered by inclusion is:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \node (empty) at (0, 0) {$\emptyset$};
+    \node (1) at (-1.5, 1) {$\{1\}$};
+    \node (2) at (1.5, 1) {$\{2\}$};
+    \node (12) at (0, 2) {$\{1,2\}$};
+    \node (24) at (2.5, 2) {$\{2,4\}$};
+    \node (123) at (-1, 3) {$\{1,2,3\}$};
+    \node (124) at (1.5, 3) {$\{1,2,4\}$};
+    \node (1234) at (0, 4) {$\{1,2,3,4\}$};
+    
+    \draw (empty) -- (1);
+    \draw (empty) -- (2);
+    \draw (1) -- (12);
+    \draw (2) -- (12);
+    \draw (2) -- (24);
+    \draw (12) -- (123);
+    \draw (12) -- (124);
+    \draw (24) -- (124);
+    \draw (123) -- (1234);
+    \draw (124) -- (1234);
+\end{tikzpicture}
+\end{center} 
+\end{solution}
+
+
+
+\begin{prb}
+Let $P$ be a poset. Give a bijection between linear extensions of $P$ and maximal chains in $J(P)$. 
+\end{prb}
+
+\begin{solution}
+   Let $P$ be a poset with $n$ elements. We describe a bijection between linear extensions of $P$ and maximal chains in $J(P)$.
+
+Given a linear extension $w = w_1 w_2 \cdots w_n$ of $P$, define a chain of order ideals by $I_0 = \emptyset$ and $I_k = \{w_1, w_2, \ldots, w_k\}$ for $k = 1, \ldots, n$. Each $I_k$ is indeed an order ideal: if $x \leq w_j$ for some $j \leq k$, then since $w$ is a linear extension, $x$ must appear before $w_j$ in the sequence, so $x = w_i$ for some $i < j \leq k$, hence $x \in I_k$. The chain $\emptyset = I_0 \subsetneq I_1 \subsetneq \cdots \subsetneq I_n = P$ is maximal since it has $n+1$ elements and $J(P)$ has $\emptyset$ as its minimum and $P$ as its maximum.
+
+Conversely, given a maximal chain $\emptyset = I_0 \subsetneq I_1 \subsetneq \cdots \subsetneq I_n = P$ in $J(P)$, each step adds exactly one element (since the chain is maximal and has length $n$). Define $w_k$ to be the unique element in $I_k \setminus I_{k-1}$. The sequence $w = w_1 w_2 \cdots w_n$ is a linear extension: if $x <_P y$ in the poset, then whenever $y \in I_k$, we must have $x \in I_k$ by the order ideal property. Thus $x$ is added no later than $y$, meaning $x$ appears before $y$ in $w$.
+
+These constructions are clearly inverse to each other, establishing the bijection. 
+\end{solution}
+
+Let $\mathbb B_n$ be the Boolean lattice with $2^n$ elements.
+
+\begin{prb}
+    Show that there is a unique antichain of $\mathbb B_4$ of size 6.
+\end{prb}
+
+\begin{solution}
+   The Boolean lattice $B_4$ is the power set of $\{1,2,3,4\}$ ordered by inclusion. By Sperner's theorem, the maximum size of an antichain is $\binom{4}{2} = 6$, achieved by taking all subsets of size 2.
+
+We show this is the unique antichain of size 6. The elements of $B_4$ are distributed by size as: $\binom{4}{0} = 1$ set of size 0, $\binom{4}{1} = 4$ sets of size 1, $\binom{4}{2} = 6$ sets of size 2, $\binom{4}{3} = 4$ sets of size 3, and $\binom{4}{4} = 1$ set of size 4.
+
+Suppose $A$ is an antichain of size 6. By the inequality shown in class,
+\[
+\sum_{S \in A} \frac{1}{\binom{4}{|S|}} \leq 1.
+\]
+Since $|A| = 6$ and $\binom{4}{2} = 6$ is the largest binomial coefficient, each term is at least $\frac{1}{6}$. For the sum of 6 terms to be at most 1, each term must equal exactly $\frac{1}{6}$, meaning every element of $A$ has size 2. There are exactly 6 such sets, so $A$ must consist of all 2-element subsets. Therefore the antichain $\binom{[4]}{2} = \bigl\{\{1,2\}, \{1,3\}, \{1,4\}, \{2,3\}, \{2,4\}, \{3,4\}\bigr\}$ is the unique antichain of size 6.
+
+\end{solution}
+
+\begin{prb}
+Find a partition of $\mathbb B_4$ into a minimal number of disjoint chains.  
+\end{prb}
+
+\begin{solution}
+   By Dilworth's theorem, the minimum number of chains needed to partition $B_4$ equals the maximum size of an antichain, which is 6. 
+
+Our chains start in $B_n$ starts at some set of size $k$ and ends at its complement of size $n-k$, with each step adding one element. For $B_4$, the chain cover is:
+\begin{align*}
+C_1 &: \emptyset \subset \{1\} \subset \{1,2\} \subset \{1,2,3\} \subset \{1,2,3,4\} \\
+C_2 &: \{2\} \subset \{2,3\} \subset \{2,3,4\} \\
+C_3 &: \{3\} \subset \{1,3\} \subset \{1,3,4\} \\
+C_4 &: \{4\} \subset \{1,4\} \subset \{1,2,4\} \\
+C_5 &: \{2,4\} \subset \{2,4,3\} \\
+C_6 &: \{3,4\}
+\end{align*}
+
+One can verify these 6 chains are disjoint and cover all 16 elements of $B_4$. Since we need at least 6 chains by Dilworth, this partition is minimal. 
+\end{solution}
+
+\end{document}
+

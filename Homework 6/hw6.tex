@@ -1,0 +1,322 @@
+\documentclass[12pt]{exam}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsthm, amsmath, amsfonts}
+\newtheorem{thm}{Theorem}
+\theoremstyle{definition}
+\newtheorem{prb}[thm]{Problem}
+\setcounter{section}{-1}
+\usepackage{amsfonts, amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\printanswers
+
+\begin{document}
+This problem set is due on {\bf Thursday, October 9 by midnight}. Submit your solutions on Gradescope. Include the names of everyone you worked with on this problem set. 
+
+\begin{prb}
+  Let $d_k(n)$ denote the number of partitions of $n$ into exactly $k$ distinct parts and $p_k(n)$ denote the number of partitions of $n$ into exactly $k$ parts (not necessarily distinct). Show that $p_k(n) = d_k(n+\binom{k}{2})$. 
+\end{prb}
+\begin{solution}
+Let 
+\[
+a_1 \ge a_2 \ge \cdots \ge a_k \ge 1
+\]
+be a partition of $n$ into exactly $k$ parts.  
+Define new parts
+\[
+b_i := a_i + (k - i) \quad (1 \le i \le k).
+\]
+Then for each $i$,
+\[
+b_i = a_i + (k-i) > a_i + (k-i-1) \ge a_{i+1} + (k-i-1) = b_{i+1},
+\]
+so the $b_i$ are strictly decreasing.  
+The sum is
+\[
+\sum_{i=1}^k b_i = \sum_{i=1}^k a_i + \sum_{i=1}^k (k-i)
+= n + \binom{k}{2}.
+\]
+Thus, from every partition of $n$ into $k$ (not necessarily distinct) parts,
+we obtain a partition of $n + \binom{k}{2}$ into $k$ \emph{distinct} parts.
+
+\medskip
+\noindent
+Conversely, let 
+\[
+b_1 > b_2 > \cdots > b_k \ge 1
+\]
+be a partition of $n + \binom{k}{2}$ into $k$ distinct parts, and define
+\[
+a_i := b_i - (k - i) \quad (1 \le i \le k).
+\]
+Then $a_1 \ge a_2 \ge \cdots \ge a_k$ (since subtracting the increasing sequence $k-i$
+preserves weak decrease), and
+\[
+\sum_{i=1}^k a_i = \sum_{i=1}^k b_i - \binom{k}{2} = n.
+\]
+Hence we recover a partition of $n$ into $k$ (possibly equal) parts.
+
+\medskip
+Because adding and subtracting the ``staircase'' $(k-1, k-2, \dots, 1, 0)$
+are inverse operations, this correspondence is a bijection between the two sets of partitions.
+Therefore,
+\[
+p_k(n) = d_k\!\Big(n + \binom{k}{2}\Big). \qedhere
+\]
+\end{solution}
+
+\begin{prb}
+  Let $q(n)$ denote the number of partitions of $n$ which have no parts smaller than $3$. Express $q(n)$ in terms of the functions $p(n-a)$ for various values of $a$.
+\end{prb}
+\begin{solution}
+Let
+\[
+P(x)=\sum_{n\ge 0} p(n)\,x^n=\prod_{m\ge 1}\frac{1}{1-x^m}
+\]
+be the ordinary generating function for unrestricted partitions.
+If we restrict parts to be at least $3$, we remove the factors for $m=1,2$, so the
+generating function for $q(n)$ is
+\[
+Q(x)=\sum_{n\ge 0} q(n)\,x^n=\prod_{m\ge 3}\frac{1}{1-x^m}
+=\Big(\prod_{m\ge 1}\frac{1}{1-x^m}\Big)\,(1-x)(1-x^2)
+=(1-x)(1-x^2)\,P(x).
+\]
+Since $(1-x)(1-x^2)=1-x-x^2+x^3$, we have
+\[
+Q(x)=(1-x-x^2+x^3)\,P(x).
+\]
+Equating coefficients of $x^n$ on both sides yields
+\[
+q(n)=p(n)-p(n-1)-p(n-2)+p(n-3),
+\]
+with the conventions $p(0)=1$ and $p(m)=0$ for $m<0$. This proves the claim.    
+\end{solution}
+The remainder of this homework explores the following famous formula due to Euler:
+\[\prod_{i\ge 1} 1-x^i = 1 + \sum_{k\ge 1} (-1)^k (x^{(3k^2-k)/2} + x^{(3k^2+k)/2}).\]
+
+\begin{prb}
+Show that the coefficient of $x^n$ in $\prod_{i\ge 1} 1-x^i$ is equal to the number of partitions of $n$ into an even number of distinct parts minus the number of partitions of $n$ into an odd number of distinct parts. 
+\end{prb}
+\begin{solution}
+    Consider the infinite product
+\[
+\prod_{i\ge 1}(1 - x^i) = (1-x)(1-x^2)(1-x^3)\cdots.
+\]
+When we expand this product, from each factor $(1-x^i)$ we may choose either the term $1$ or the term $-x^i$.  
+If we choose $-x^{i_1}, -x^{i_2}, \dots, -x^{i_r}$ from distinct factors indexed by $i_1<i_2<\cdots<i_r$, and choose $1$ from all others, then the resulting term in the expansion is
+\[
+(-1)^r x^{i_1 + i_2 + \cdots + i_r}.
+\]
+The exponent $i_1 + i_2 + \cdots + i_r$ represents a partition of that integer into $r$ \emph{distinct} parts, while the sign $(-1)^r$ records whether the number of parts is even or odd.
+
+Hence, for any fixed $n$, the coefficient of $x^n$ in $\prod_{i\ge1}(1 - x^i)$ is obtained by summing $(-1)^r$ over all partitions of $n$ into $r$ distinct parts.  
+Each partition with an even number of parts contributes $+1$ to the coefficient, and each partition with an odd number of parts contributes $-1$.
+Therefore, the coefficient of $x^n$ in $\prod_{i\ge1}(1 - x^i)$ equals the number of partitions of $n$ into an even number of distinct parts minus the number of partitions of $n$ into an odd number of distinct parts, as desired.
+\end{solution}
+
+For a partition $\lambda=(a_1,\dots, a_k)$ with distinct parts, let $i(\lambda)$ be the smallest part of $\lambda$ and $j(\lambda)$ be the number of consecutive parts beginning with the largest part. For example, if $\lambda=(8,7,6,4,3)$, then $i(\lambda)=3$ and $j(\lambda)=3$ since the smallest part is $3$ while the largest part is $8$ followed consecutively by $7,6$ (but not $5$). Let $D_n$ be the set of partitions of $n$ with distinct parts, and $\phi_n:D_n\dashrightarrow D_n$ be the following partially defined function:
+\begin{enumerate}
+    \item If $i(\lambda)\le j(\lambda)$, define $\phi_n(\lambda)=(a_1+1,\dots, a_{i(\lambda)}+1, a_{i(\lambda)+1}, \dots, a_{k-1})$ to be the partition obtained increasing each of the first $i(\lambda)$ parts of $\lambda$ by $1$ and then removing the part of size $i(\lambda)$ from $\lambda$. For example, if $\lambda=(8,7,6,4,3)$, then $\phi_{28}(\lambda) = (9,8,7,4)$. 
+    \item If $i(\lambda)>j(\lambda)$, define $\phi_n(\lambda)=(a_1-1,\dots, a_{j(\lambda)}-1, a_{j(\lambda)+1},\dots, a_k,j(\lambda))$ to be the partition obtained by decreasing each of the first $j(\lambda)$ parts of $\lambda$ by $1$ and then adding a part of size $j(\lambda)$ to $\lambda$. For example, if $\lambda=(9,8,7,4)$, then $\phi_{28}(\lambda)=(8,7,6,4,3)$. 
+\end{enumerate}
+
+\begin{prb}
+    Show that $\phi_n$ is an \emph{involution}, i.e. that $\phi_n\circ\phi_n$ is the identity function on its domain (i.e. not necessarily on all of $D_n$). 
+\end{prb}
+\begin{solution}
+   \noindent\emph{Case 1: $i(\lambda)\le j(\lambda)$.}
+Form $\mu=\phi_n(\lambda)$ by increasing the first $i(\lambda)$ parts by $1$ and
+removing the smallest part $i(\lambda)$:
+\[
+\mu=\big(a_1+1,\;a_2+1,\;\dots,\;a_{i(\lambda)}+1,\;a_{i(\lambda)+1},\;\dots,\;a_{k-1}\big).
+\]
+This preserves distinctness: within the first $i(\lambda)$ parts the gaps are unchanged,
+and at the boundary we have $(a_{i(\lambda)}+1)-a_{i(\lambda)+1}\ge 2$ because
+$a_{i(\lambda)}-a_{i(\lambda)+1}\ge 1$. The sum is preserved since we add $i(\lambda)$
+and remove $i(\lambda)$.
+
+We now compute the new parameters $i(\mu)$ and $j(\mu)$. First, the initial consecutive
+run length becomes
+\[
+j(\mu)=i(\lambda).
+\]
+Indeed, since $i(\lambda)\le j(\lambda)$, the first $i(\lambda)$ parts of $\lambda$
+are $a_1,a_1-1,\dots,a_1-(i(\lambda)-1)$; after adding $1$ they become
+$a_1+1,a_1,\dots,a_1-(i(\lambda)-2)$, which are consecutive, while the next part
+$a_{i(\lambda)+1}$ (unchanged) equals $a_1-i(\lambda)$ if $i(\lambda)<j(\lambda)$,
+creating a gap of $2$ and breaking consecutivity. Second, the smallest part strictly
+increases, because we removed the smallest part $i(\lambda)$ and all remaining parts are
+$\ge i(\lambda)+1$. Thus
+\[
+i(\mu)\ge i(\lambda)+1>i(\lambda)=j(\mu).
+\]
+Therefore, for $\mu$ we are in \emph{Case 2}. Applying $\phi_n$ again to $\mu$ now
+decreases the first $j(\mu)=i(\lambda)$ parts by $1$ and \emph{adds} a part of size
+$j(\mu)=i(\lambda)$, exactly undoing the previous step and recovering $\lambda$.
+
+\medskip
+\noindent\emph{Case 2: $i(\lambda)> j(\lambda)$.}
+Form $\mu=\phi_n(\lambda)$ by decreasing the first $j(\lambda)$ parts by $1$ and then
+adding a part of size $j(\lambda)$:
+\[
+\mu=\big(a_1-1,\;a_2-1,\;\dots,\;a_{j(\lambda)}-1,\;a_{j(\lambda)+1},\;\dots,\;a_k,\;j(\lambda)\big).
+\]
+Distinctness is preserved: the first $j(\lambda)$ parts remain consecutive, and since
+$j(\lambda)$ was maximal we have $a_{j(\lambda)+1}\le a_{j(\lambda)}-2$, so after
+decrementing the $j(\lambda)$-th part to $a_{j(\lambda)}-1$ there is still a gap of at
+least $1$ to $a_{j(\lambda)+1}$. Adding the new part $j(\lambda)$ also preserves
+distinctness because $i(\lambda)>j(\lambda)$ ensures no existing part equals $j(\lambda)$.
+The sum is preserved since we subtract $j(\lambda)$ and then add $j(\lambda)$.
+
+Now the smallest part of $\mu$ is exactly the newly added part:
+\[
+i(\mu)=j(\lambda),
+\]
+because all original parts were $>j(\lambda)$. The initial consecutive run length does
+not extend beyond what it was: the top run
+\[
+a_1-1,\;a_1-2,\;\dots,\;a_1-j(\lambda)
+\]
+has length $j(\lambda)$, and since originally $a_{j(\lambda)+1}\le a_1-j(\lambda)-1$,
+we still have a gap of at least $1$ after the decrement, so
+\[
+j(\mu)=j(\lambda).
+\]
+Thus $i(\mu)=j(\lambda)\le j(\mu)$, i.e.\ $\mu$ lies in \emph{Case 1}. Applying
+$\phi_n$ again to $\mu$ increases its first $i(\mu)=j(\lambda)$ parts by $1$ and removes
+the part $i(\mu)=j(\lambda)$, exactly reversing the step above and recovering $\lambda$.
+
+\medskip
+In both cases, $\phi_n$ reverses itself on its (partial) domain. Hence $\phi_n$ is an
+involution: $\phi_n\circ\phi_n$ is the identity wherever both sides are defined.
+\end{solution}
+
+\begin{prb}
+    Identify the partitions $\lambda\in D_n$ for which $\phi_n$ is not defined. You should describe both the partitions $\lambda$ as well as the $n$ they are partitions of.
+\end{prb}
+\begin{solution}
+    To identify the partitions $\lambda \in D_n$ for which the mapping $\varphi_n$ is not defined, 
+we look for those partitions into distinct parts that cannot be paired with another partition 
+having the opposite parity of number of parts.
+
+Every partition in $D_n$ consists of distinct positive integers 
+$a_1 > a_2 > \cdots > a_k$ that sum to $n$.  
+The involution $\varphi_n$ acts by modifying the largest part or by changing 
+the number of parts in a controlled way so that each pair of partitions cancels 
+one another in the expansion of $\prod_{i\ge1}(1-x^i)$.
+However, there are certain partitions for which this operation fails to produce another valid partition.
+
+These exceptional partitions are precisely those whose parts are consecutive integers.  
+There are two types:
+\[
+\lambda^{(+)}_k = (2k, 2k-1, \dots, k+1)
+\quad\text{and}\quad
+\lambda^{(-)}_k = (2k-1, 2k-2, \dots, k),
+\]
+each consisting of $k$ distinct consecutive numbers.
+
+Their sums are
+\[
+|\lambda^{(+)}_k| = (2k)+(2k-1)+\cdots+(k+1)
+= \frac{3k^2 + k}{2},
+\]
+and
+\[
+|\lambda^{(-)}_k| = (2k-1)+(2k-2)+\cdots+k
+= \frac{3k^2 - k}{2}.
+\]
+Thus, $\varphi_n$ is not defined exactly for the integers
+\[
+n = \frac{3k^2 \pm k}{2},
+\]
+and the corresponding partitions $\lambda \in D_n$ are the two consecutive–integer
+partitions listed above.
+\end{solution}
+
+\begin{prb}
+    Use the previous three problems to prove Euler's formula above. 
+\end{prb}
+\begin{solution}
+    
+Let $c(n)$ denote the coefficient of $x^n$ in
+\[
+\prod_{i \ge 1} (1 - x^i) = (1 - x)(1 - x^2)(1 - x^3)\cdots.
+\]
+From previous results, expanding this product shows that
+\[
+c(n) = E_n - O_n,
+\]
+where $E_n$ is the number of partitions of $n$ into an even number of distinct parts, and $O_n$ is the number of partitions of $n$ into an odd number of distinct parts.
+
+There exists a natural correspondence, denoted $\varphi_n$, which pairs most partitions in $D_n$ (the set of distinct--part partitions of $n$) so that one partition in the pair has an even number of parts and the other has an odd number of parts. Each such pair contributes opposite signs in $E_n - O_n$ and therefore cancels out, giving $c(n) = 0$ whenever all partitions can be paired in this way.
+
+The only cases where $\varphi_n$ is not defined occur when $D_n$ contains one or two special partitions composed of consecutive integers:
+\[
+(2k, 2k-1, \dots, k+1)
+\quad \text{and} \quad
+(2k-1, 2k-2, \dots, k),
+\]
+each consisting of exactly $k$ parts. Their sums are
+\[
+(2k) + (2k-1) + \cdots + (k+1) = \frac{3k^2 + k}{2},
+\qquad
+(2k-1) + (2k-2) + \cdots + k = \frac{3k^2 - k}{2}.
+\]
+For these values of $n$, there is exactly one unpaired partition, which has $k$ parts and contributes a sign of $(-1)^k$ to $c(n)$.
+
+Hence,
+\[
+c(n) =
+\begin{cases}
+(-1)^k, & \text{if } n = \dfrac{3k^2 \pm k}{2} \text{ for some } k \ge 1,\\[4pt]
+0, & \text{otherwise.}
+\end{cases}
+\]
+Substituting these coefficients into the generating series yields
+\[
+\prod_{i \ge 1} (1 - x^i)
+= 1 + \sum_{k \ge 1} (-1)^k \left( x^{\frac{3k^2 - k}{2}} + x^{\frac{3k^2 + k}{2}} \right),
+\]
+which is the desired formula.
+\end{solution}
+
+\begin{prb}
+    Use Euler's formula to prove the following (infinite) recurrence for $p(n):$
+    \[p(n) + \sum_{k\ge 1} (-1)^k \left(p\left(n-\frac{3k^2-k}{2}\right) + p\left(n-\frac{3k^2+k}{2}\right)\right)=0,\]
+    where we define $p(z)=0$ if $z<0$. 
+\end{prb}
+\begin{solution}
+    Let 
+\[
+P(x) = \sum_{n \ge 0} p(n)x^n = \prod_{i \ge 1} \frac{1}{1 - x^i}
+\]
+be the ordinary generating function for the partition numbers $p(n)$.  
+From Euler's formula we know that
+\[
+\prod_{i \ge 1} (1 - x^i)
+= 1 + \sum_{k \ge 1} (-1)^k \left( x^{\frac{3k^2 - k}{2}} + x^{\frac{3k^2 + k}{2}} \right).
+\]
+Multiplying both sides by $P(x)$ gives
+\[
+\left( 1 + \sum_{k \ge 1} (-1)^k \left( x^{\frac{3k^2 - k}{2}} + x^{\frac{3k^2 + k}{2}} \right) \right) P(x) = 1.
+\]
+
+We now compare coefficients of $x^n$ on both sides.  
+The right-hand side contributes $1$ when $n = 0$ and $0$ otherwise.  
+On the left-hand side, the term $1 \cdot P(x)$ contributes $p(n)$, and 
+each term $(-1)^k x^{a} P(x)$ contributes $(-1)^k p(n - a)$, where we take $p(m) = 0$ if $m < 0$.
+
+Hence, for every $n \ge 1$, the coefficient of $x^n$ satisfies
+\[
+p(n)
++ \sum_{k \ge 1} (-1)^k
+\left(
+p\!\left(n - \frac{3k^2 - k}{2}\right)
++ p\!\left(n - \frac{3k^2 + k}{2}\right)
+\right)
+= 0.
+\]
+For $n = 0$, the equation reduces to $p(0) = 1$, which is consistent with the definition.  
+This proves the stated recurrence relation.
+\end{solution}
+
+\end{document}

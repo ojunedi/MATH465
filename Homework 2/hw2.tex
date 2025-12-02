@@ -1,0 +1,227 @@
+\documentclass[12pt]{exam}
+\usepackage[margin=1in]{geometry}
+% \usepackage{macros}
+\usepackage{amsthm}
+\usepackage{amsmath}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{clm}[thm]{Claim}
+
+\theoremstyle{definition}
+\newtheorem{prf}[thm]{Proof}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{qstn}[thm]{Question}
+\newtheorem{prb}[thm]{Problem}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{fct}[thm]{Facts}
+\setcounter{section}{-1}
+\usepackage{amsfonts, amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\printanswers
+
+\begin{document}
+
+This problem set is due on {\bf Tuesday, September 9 by midnight}. Submit your solutions on Gradescope. Include the names of everyone you worked with on this problem set. 
+
+\begin{prb}
+  Show that the number of weak compositions of $n$ with $k$ parts is equal to the number of weak compositions of $k-1$ with $n+1$ parts.
+\end{prb}
+
+\begin{solution}
+    The number of weak compositions of $n$ into $k$ parts is given by $\binom{n + k -1}{k}$. Then using
+    the formula for $k-1$ into $n+1$ parts is 
+    $$
+    \binom{(k-1) +(n+1) - 1}{n+1} = \binom{n+k-1}{n+1} = \binom{n+k-1}{k}
+    $$
+    where the last equality follows because $\binom{a}{b} = \binom{a}{a-b}$
+\end{solution}
+
+\begin{prb}
+  Let $p$ be a prime number and $m,n$ positive integers with base $p$ representations
+  \[m=\sum_{i\ge 0} a_i p^i\qquad n = \sum_{i\ge 0} b_i p^i.\]
+  (For example, if $p=5$ and $m=103$, then $103 = 4*25 + 3 = 4*5^2 + 0*5^1 + 3*5^0$ giving $a_0=3, a_1=0, a_2=4, a_3=a_4=\dots=0$.) Prove that
+  \[\binom{m}{n} \equiv \binom{a_0}{b_0}\binom{a_1}{b_1}\cdots\binom{a_N}{b_N} \pmod p\]
+  where $x\equiv y\pmod p$ means that $x-y$ is divisible by $p$. Hint: consider the coefficient of $x^n$ in $(1+x)^m \pmod p$. You may freely use the following:
+  \begin{enumerate}
+  \item $(x+1)^{p^i}\equiv (x^{p^i}+1)\pmod p$ for any $i\ge 0$ and
+  \item if $a\equiv a'\pmod p$ and $b\equiv b'\pmod p$, then $ab\equiv a'b'\pmod p$.
+  \end{enumerate}
+\end{prb}
+
+\begin{solution}
+Using the hint
+$$
+(1 + x)^m = \sum_{k=0}^{m} \binom{m}{k}x^k 
+$$
+so the coefficient on $x^n$ is $\binom{m}{n}$. If we can get the coefficient on $x^n$ in another
+expression, then we can equate the two.
+
+\begin{align*}
+(1 + x)^m &= (1+x)^{\sum_{i}a_ip^i} 
+= \prod_{i \geq 0} (1+x)^{a_ip^i}  \\
+&= \prod_{i \geq 0} \left((1+x)^{p^i}\right)^{a_i} \\
+&\equiv \prod_{i \geq 0} \left(1+x^{p^i}\right)^{a_i} \pmod p \\
+&\equiv \prod_{i \geq 0} \left(\sum_{k_i = 0}^{a_i}\binom{a_i}{k_i}x^{k_ip^i}\right) \pmod p
+\end{align*}
+
+We want the power of $x$ to be $n$. Picking one term from each factor gives something like 
+$$
+\binom{a_0}{k_0}x^{k_0p^0} \cdot \binom{a_1}{k_1}x^{k_1p^1} \cdots 
+= \left(\prod_{i}\binom{a_i}{k_i}\right) x^{\sum_{i}k_ip^i}.
+$$
+Thus we need that $\sum k_i p^i = n$, but $n$ is written in base $p$ as $\sum b_ip^i$. By the uniqueness of 
+the base-$p$ expansion necessarily $b_i = k_i$ for each $i$. Therefore the coefficient on $x^n$ is 
+$\prod_{i} \binom{a_i}{b_i}$. 
+
+Since we only had congruences after applying $(1+x)^{p^i} \equiv 1+x^{p^i} \pmod p$, it follows that
+$$
+\binom{m}{n} \equiv \prod_i \binom{a_i}{b_i} \pmod p,
+$$
+as required.
+\end{solution}
+
+\begin{prb}
+  Use the previous problem to determine when $\binom{m}{n}$ is an odd integer. 
+\end{prb}
+
+\begin{solution}
+    From above we have $$\binom{m}{n} \equiv \prod_i \binom{a_i}{b_i} \pmod 2$$ for $p=2$. Observe that
+    in base 2, every $a_i$ and $b_i$ is just $0$ or $1$, thus $\binom{a_i}{b_i} = 1$ (odd) except when $a_i = 0$ and 
+    $b_i=1$ in which case $\binom{0}{1} = 0$ (even). Thus $\binom{m}{n}$ is odd $b_i$ is at most $a_i$ for each $i$
+    in base 2.
+\end{solution}
+
+In the next two problems, let $f(m,n)$ denote the number of lattice paths from $(0,0)$ to $(m,n)$ which use only the steps $(1,0), (0,1), (1,1)$. 
+
+\begin{prb}
+  Show that the (bivariate) generating function for $f(m,n)$ is given by
+  \[\sum_{m,n\ge 0} f(m,n) x^my^n = \frac{1}{1-x-y-xy}.\]
+\end{prb}
+
+\begin{solution}
+   Let
+\[
+F(x,y)=\sum_{m,n\ge 0} f(m,n)\,x^m y^n,
+\]
+where $f(m,n)$ counts lattice paths from $(0,0)$ to $(m,n)$ using steps $(1,0)$, $(0,1)$, $(1,1)$.
+We claim that
+\[
+(1-x-y-xy)\,F(x,y)=1.
+\]
+Expanding,
+\[
+(1-x-y-xy)F = F - xF - yF - xyF.
+\]
+Reindex each term (with the convention $f(a,b)=0$ if $a<0$ or $b<0$):
+\[
+F=\sum_{m,n\ge0} f(m,n)\,x^m y^n,\quad
+xF=\sum_{m,n\ge0} f(m-1,n)\,x^{m}y^{n},
+\]
+\[
+yF=\sum_{m,n\ge0} f(m,n-1)\,x^{m}y^{n},\qquad
+xyF=\sum_{m,n\ge0} f(m-1,n-1)\,x^{m}y^{n}.
+\]
+Therefore, for each $m,n\ge0$, the coefficient of $x^m y^n$ in $(1-x-y-xy)F$ equals
+\[
+f(m,n)-f(m-1,n)-f(m,n-1)-f(m-1,n-1).
+\tag{$\ast$}
+\]
+
+By a last-step argument, any path to $(m,n)\neq(0,0)$ arises uniquely from
+$(m-1,n)$ by a right step, from $(m,n-1)$ by an up step, or from $(m-1,n-1)$
+by a diagonal step. Hence
+\[
+f(m,n)=f(m-1,n)+f(m,n-1)+f(m-1,n-1)\quad\text{for }(m,n)\neq(0,0),
+\]
+and $f(0,0)=1$. Substituting into $(\ast)$ shows that the coefficient of
+$x^m y^n$ in $(1-x-y-xy)F$ is $0$ when $(m,n)\neq(0,0)$ and $1$ when
+$(m,n)=(0,0)$. Consequently,
+\[
+(1-x-y-xy)F(x,y)=1,
+\]
+and thus
+\[
+F(x,y)=\frac{1}{1-x-y-xy}.
+\] 
+\end{solution}
+
+\begin{prb}
+  Show that the univariate generating function for $f(n,n)$ is given by
+  \[\sum_{n\ge 0} f(n,n) x^n = \frac{1}{\sqrt{1-6x+x^2}}.\]
+  Hints:
+  \begin{enumerate}
+    \item First show that \[f(n,n) = \sum_{k\ge 0} \binom{n+k}{2k}\binom{2k}{k}.\]
+    \item Prove the following identities and use them to simplify the generating function: \[\frac{1}{\sqrt{1-4x}} = \sum_{n\ge 0} \binom{2n}{n}x^n\qquad \textrm{and} \qquad \sum_{n\ge 0} \binom{n+k}{2k}x^n = \frac{x^k}{(1-x)^{2k+1}}.\]
+  \end{enumerate}
+\end{prb}
+
+\begin{solution}
+For $n\ge0$,
+\[
+f(n,n)=\sum_{k=0}^{n}\binom{n+k}{2k}\binom{2k}{k}.
+\]
+\begin{proof}
+Fix $d$ = number of diagonal $(1,1)$ steps. Then the path uses $n-d$ rights and $n-d$ ups.
+Let $k:=n-d$; then the path has $2k$ single steps (the $k$ rights and $k$ ups) and $n-k$ diagonal steps,
+for a total of $n+k$ steps. 
+
+Choose which $2k$ of the $n+k$ positions are single steps: $\binom{n+k}{2k}$.
+Among those $2k$, choose which $k$ are rights (the rest are ups): $\binom{2k}{k}$.
+Summing over $k=0,\dots,n$ gives the formula.
+\end{proof}
+
+% Hint 2(a)
+\[
+\frac{1}{\sqrt{1-4x}}=\sum_{n\ge0}\binom{2n}{n}x^n.
+\]
+\begin{proof}
+Using the binomial series $(1-z)^{-\alpha}=\sum_{n\ge0}\binom{-\alpha}{n}(-z)^n$ with $\alpha=\tfrac12$, $z=4x$,
+\[
+(1-4x)^{-1/2}=\sum_{n\ge0}\binom{-\tfrac12}{n}(-4x)^n.
+\]
+The identity $\displaystyle \binom{-1/2}{n}=\frac{(-1)^n}{4^n}\binom{2n}{n}$ yields
+$(1-4x)^{-1/2}=\sum_{n\ge0}\binom{2n}{n}x^n$.
+\end{proof}
+
+% Hint 2(b)
+For fixed $k\ge0$,
+\[
+\sum_{n\ge0}\binom{n+k}{2k}x^n=\frac{x^k}{(1-x)^{2k+1}}.
+\]
+\begin{proof}
+With $m=n+k$,
+\[
+\sum_{n\ge0}\binom{n+k}{2k}x^n
+=\sum_{m\ge k}\binom{m}{2k}x^{m-k}
+=x^k\sum_{m\ge 2k}\binom{m}{2k}x^{m-2k}.
+\]
+Using $\displaystyle \sum_{m\ge r}\binom{m}{r}t^{\,m-r}=(1-t)^{-(r+1)}$ with $r=2k$, $t=x$ gives
+\[
+\sum_{n\ge0}\binom{n+k}{2k}x^n=\frac{x^k}{(1-x)^{2k+1}}.
+\]
+\end{proof}
+\[
+\sum_{n\ge 0} f(n,n)x^n
+=\sum_{k\ge 0}\binom{2k}{k}\sum_{n\ge 0}\binom{n+k}{2k}x^n.
+\]
+Using the standard identity $\displaystyle \sum_{n\ge 0}\binom{n+k}{2k}x^n=\frac{x^{k}}{(1-x)^{2k+1}}$, we get
+\[
+\sum_{n\ge 0} f(n,n)x^n
+=\frac{1}{1-x}\sum_{k\ge 0}\binom{2k}{k}\!\left(\frac{x}{(1-x)^2}\right)^{\!k}.
+\]
+Finally, applying $\displaystyle \sum_{k\ge 0}\binom{2k}{k}t^k=\frac{1}{\sqrt{1-4t}}$ with $t=\frac{x}{(1-x)^2}$,
+\[
+\sum_{n\ge 0} f(n,n)x^n
+=\frac{1}{1-x}\cdot\frac{1}{\sqrt{1-\frac{4x}{(1-x)^2}}}
+=\frac{1}{\sqrt{1-6x+x^2}}.
+\]
+\end{solution}
+
+\end{document}
+
+\begin{prb}
+  Let $p$ be a prime number. Prove that the polynomials $(x-1)^p$ and $(x^p-1)$ are congruent mod $p$, written as $(x-1)^p \equiv (x^p-1) \pmod p$, meaning that the difference $(x-1)^p - (x^p-1)$ is divisible by $p$. 
+\end{prb}

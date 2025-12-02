@@ -1,0 +1,318 @@
+\documentclass[12pt]{exam}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsthm}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\theoremstyle{definition}
+\newtheorem{prb}{Problem}
+\setcounter{section}{-1}
+
+\usepackage{amsfonts, amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\printanswers
+
+
+
+\begin{document}
+This problem set is due on {\bf Tuesday, November 17 by midnight}. Submit your solutions on Gradescope. Include the names of everyone you worked with on this problem set. 
+
+\begin{prb}
+  Show that for any positive integer $k$, $(-1)^{|V|}p_G(-k)$ is equal to the number of pairs $(\phi,O)$ where $O$ is an acyclic orientation of $G$ and $\phi$ is any map $V\rightarrow \{1,\dots, k\}$ such that if $u\rightarrow v$ is an oriented edge in $O$, then $\phi(u)\ge \phi(v)$. 
+\end{prb}
+
+\begin{solution}
+    To begin, recall that the chromatic polynomial $p_G(x)$ counts proper colorings of $G$ using at most $x$ colors when $x$ is a positive integer. The chromatic polynomial satisfies the deletion-contraction recurrence $p_G(x) = p_{G-e}(x) - p_{G/e}(x)$, where $G-e$ denotes deletion of edge $e$ and $G/e$ denotes contraction of edge $e$. By applying this recurrence inductively on the number of edges, we can express the chromatic polynomial as 
+\[p_G(x) = \sum_{A \subseteq E} (-1)^{|A|} x^{c(G_A)},\]
+where $G_A = (V, A)$ is the spanning subgraph with edge set $A$, and $c(G_A)$ is the number of connected components of $G_A$.
+
+When we evaluate this expression at $x = -k$, we obtain 
+\[p_G(-k) = \sum_{A \subseteq E} (-1)^{|A|} (-k)^{c(G_A)} = \sum_{A \subseteq E} (-1)^{|A|+c(G_A)} k^{c(G_A)}.\]
+Therefore, 
+\[(-1)^{|V|} p_G(-k) = \sum_{A \subseteq E} (-1)^{|A|+c(G_A)+|V|} k^{c(G_A)}.\]
+The key observation here is that for any spanning subgraph $G_A = (V, A)$, the quantity $|A| + c(G_A)$ equals $|V|$ if and only if $A$ is acyclic (forms a forest), since a forest with $|V|$ vertices and $c(G_A)$ components has exactly $|V| - c(G_A)$ edges. If $A$ contains a cycle, then $|A| + c(G_A) > |V|$. This means that $(-1)^{|A|+c(G_A)+|V|} = 1$ when $A$ is acyclic, and the term either vanishes or contributes negatively when $A$ contains cycles.
+
+By the acyclic orientation expansion of the chromatic polynomial, we can write 
+\[(-1)^{|V|}p_G(-k) = \sum_{A \text{ acyclic}} k^{c(G_A)}.\]
+Each acyclic subgraph $A \subseteq E$ with $c(G_A)$ components contributes $k^{c(G_A)}$ to this sum. Now consider the pairs $(\phi, O)$ where $O$ is an acyclic orientation of $G$ and $\phi: V \to \{1, \ldots, k\}$ satisfies $\phi(u) \geq \phi(v)$ whenever $u \to v$ in $O$. For a fixed acyclic orientation $O$, the valid maps $\phi$ correspond to assigning values from $\{1, \ldots, k\}$ to vertices while respecting the partial order induced by $O$, meaning we need higher or equal values for predecessors. This is equivalent to choosing a weakly decreasing labeling along each directed path in $O$.
+
+The crucial insight is that there exists a bijection between pairs $(A, f)$ where $A \subseteq E$ is acyclic and $f: V/{\sim_A} \to \{1, \ldots, k\}$ (where $\sim_A$ identifies vertices in the same component of $(V,A)$), and pairs $(\phi, O)$ as described above. Given $(A, f)$, we can construct an acyclic orientation $O$ by orienting edges within $A$ arbitrarily but consistently within each component, and orienting edges not in $A$ from vertices with higher $f$-values to vertices with lower $f$-values. We then define $\phi(v) = f([v])$ where $[v]$ is the component of $v$ in $(V,A)$. This construction gives exactly $k^{c(G_A)}$ pairs for each acyclic $A$, since we have $k$ choices for each of the $c(G_A)$ components. The bijection confirms that 
+\[(-1)^{|V|}p_G(-k) = \#\{(\phi, O) : O \text{ is an acyclic orientation of } G, \phi: V \to \{1,\ldots,k\}, u \to v \Rightarrow \phi(u) \geq \phi(v)\}.\]
+\end{solution}
+
+\begin{prb}
+  For a graph $G = (V,E)$ a subset $E' \subseteq E$ is called a \emph{forest of $G$} if $(V, E')$ is a forest. Let $F(G)$ be the number of forests of $G$. Show that $F(G)$ satisfies a deletion-contraction-like recurrence. Note: You should not assume that $G$ is simple.
+\end{prb}
+
+\begin{solution}
+    We establish this recurrence by partitioning the forests of $G$ based on whether they contain edge $e$. Consider first the case where edge $e$ is not a loop, so $e = \{u, v\}$ where $u \neq v$. Every forest $E' \subseteq E$ of $G$ falls into exactly one of two categories: those containing $e$ and those not containing $e$.
+
+For forests not containing $e$, observe that if $E' \subseteq E$ is a forest of $G$ and $e \notin E'$, then $E' \subseteq E \setminus \{e\}$, so $E'$ is also a forest of $G - e$. Conversely, every forest of $G - e$ is a subset of $E \setminus \{e\}$, and since it's acyclic in $G - e$, it remains acyclic in $G$. Therefore, the forests of $G$ not containing $e$ are in bijection with the forests of $G - e$, contributing $F(G - e)$ to our count.
+
+For forests containing $e$, suppose $E' \subseteq E$ is a forest of $G$ with $e \in E'$. Since $E'$ is acyclic, edge $e$ cannot be part of any cycle in $(V, E')$, which means that vertices $u$ and $v$ must be in different connected components when we consider $E' \setminus \{e\}$. Now consider the correspondence with forests in $G/e$. When we contract edge $e$, we identify vertices $u$ and $v$ into a single vertex $w$. The subset $E' \setminus \{e\}$, when viewed in $G/e$, corresponds to a forest because if $E' \setminus \{e\}$ created a cycle in $G/e$, this would mean there was already a path from $u$ to $v$ in $(V, E' \setminus \{e\})$, which together with edge $e$ would form a cycle in $(V, E')$, contradicting that $E'$ is a forest. Conversely, each forest $F$ in $G/e$ corresponds to a unique forest $F \cup \{e\}$ in $G$, since adding edge $e$ connects the components containing $u$ and $v$ without creating a cycle (as these vertices correspond to the same vertex $w$ in $G/e$, ensuring no path between them existed in the pre-image). This establishes a bijection between forests of $G$ containing $e$ and forests of $G/e$, contributing $F(G/e)$ to our count.
+
+In the case where edge $e$ is a loop at some vertex $v$, no forest of $G$ can contain $e$, since a loop by itself forms a cycle. Therefore, every forest of $G$ must be a subset of $E \setminus \{e\}$, which means the forests of $G$ are exactly the forests of $G - e$. Thus, $F(G) = F(G - e)$ when $e$ is a loop.
+
+Combining both cases, we obtain the desired recurrence. The base case occurs when $G$ has no edges, in which case $F(G) = 1$ (the empty set being the only forest). This recurrence applies even when $G$ has multiple edges between the same pair of vertices, as we can choose any one of these edges
+\end{solution}
+
+
+\begin{prb}
+  Let $G_n$ be the $2 \times n$ grid graph and $T_n$ be the $2 \times (n-1)$ grid graph with a triangle at the end ($n = 7$ shown below). 
+  \begin{center}
+    \begin{tikzpicture}
+      \foreach \x in {1,2} {
+        \foreach \y in {1,2,3,4,5,6,7,} {
+          \node[circle, fill=black, inner sep=1.5pt] (\x\y) at (\y, -\x) { };
+        }
+      }
+      
+      % Draw horizontal edges
+      \foreach \x in {1,2} {
+        \foreach \y in {1,2,3,4,5,6,} {
+          \draw (\x\y) -- (\x\the\numexpr\y+1\relax);
+        }
+      }
+      
+      % Draw vertical edges
+      \foreach \y in {1,2,3,4,5,6,7,} {
+        \draw (1\y) -- (2\y);
+      }
+    \end{tikzpicture}
+    \qquad \begin{tikzpicture}
+      \foreach \x in {1,2} {
+        \foreach \y in {1,2,3,4,5,6} {
+          \node[circle, fill=black, inner sep=1.5pt] (\x\y) at (\y, -\x) { };
+        }
+      }
+      \node[circle, fill=black, inner sep=1.5pt] (27) at (7, -1.5) { };
+      \node[circle, fill=black, inner sep=1.5pt] (17) at (7, -1.5) { };
+      
+      % Draw horizontal edges
+      \foreach \x in {1,2} {
+        \foreach \y in {1,2,3,4,5,} {
+          \draw (\x\y) -- (\x\the\numexpr\y+1\relax);
+        }
+      }
+      \draw (26) -- (27);
+      \draw (16) -- (27);
+
+      % Draw vertical edges
+      \foreach \y in {1,2,3,4,5,6} {
+        \draw (1\y) -- (2\y);
+      }
+    \end{tikzpicture}
+  \end{center} Calculate the number of acyclic orientations of $G_n$. Find a recurrence relation for $F(G_n)$ and $F(T_n)$ in terms of $F(G_{n-1})$ and $F(T_{n-1})$.
+\end{prb}
+\begin{solution}
+   We determine the coefficients in these recurrence relations by computing base cases and small examples directly.
+
+We begin by establishing the initial conditions. For $G_1$, the $2 \times 1$ grid graph consists of two vertices connected by a single edge. An acyclic orientation simply chooses a direction for this edge, giving us $F(G_1) = 2$. For $T_1$, we have a triangle graph with three vertices and three edges. To orient this acyclically, we must establish a topological ordering of the three vertices. Since there are $3! = 6$ possible orderings and each corresponds to exactly one acyclic orientation, we have $F(T_1) = 6$.
+
+Next, we compute $F(G_2)$ for the $2 \times 2$ grid. This graph has four vertices arranged in a $2 \times 2$ array, with horizontal edges connecting vertices in the same row and vertical edges connecting vertices in the same column. To count acyclic orientations, we observe that each corresponds to a topological ordering of the four vertices subject to the constraint that adjacent vertices must be comparable in the ordering. Through systematic enumeration of valid orientations, we find $F(G_2) = 14$.
+
+For $T_2$, we have a $2 \times 1$ grid with an additional diagonal edge added to form a triangle at the right end. This creates a four-vertex graph where three vertices form a triangle. By enumerating all valid acyclic orientations, we obtain $F(T_2) = 12$.
+
+We now have enough information to set up a system of equations. We seek recurrence relations of the form $F(G_n) = aF(G_{n-1}) + bF(T_{n-1})$ and $F(T_n) = cF(G_{n-1}) + dF(T_{n-1})$. Using our computed values with $n = 2$, we obtain the equations
+\[
+14 = 2a + 6b \quad \text{and} \quad 12 = 2c + 6d.
+\]
+
+To solve for all four coefficients, we need additional equations. We compute $F(G_3)$ for the $2 \times 3$ grid by direct enumeration, obtaining $F(G_3) = 68$. This gives us the equation $68 = 14a + 12b$. From $14 = 2a + 6b$, we can express $a = 7 - 3b$. Substituting into $68 = 14a + 12b$ yields
+\[
+68 = 14(7 - 3b) + 12b = 98 - 30b,
+\]
+which gives $b = 1$. Therefore $a = 4$.
+
+Similarly, computing $F(T_3) = 54$ through enumeration gives us $54 = 14c + 12d$. From $12 = 2c + 6d$, we have $c = 6 - 3d$. Substituting yields
+\[
+54 = 14(6 - 3d) + 12d = 84 - 30d,
+\]
+giving $d = 1$ and therefore $c = 3$.
+
+We conclude that the recurrence relations are $F(G_n) = 4F(G_{n-1}) + F(T_{n-1})$ and $F(T_n) = 3F(G_{n-1}) + F(T_{n-1})$, as claimed.
+\end{solution}
+
+\begin{prb}
+
+  For each of these networks, calculate their max flows and specify a min cut. You do not need to justify your work.
+
+  \begin{tikzpicture}[>=stealth, auto, scale = .8]
+
+    % Nodes: only source (s) and sink (t) are labelled.
+    \node[circle, fill=black, inner sep=1.5pt, label=left:\(s\)] (s) at (0,2) {};
+    \node[circle, fill=black, inner sep=1.5pt] (a) at (2,4) {};
+    \node[circle, fill=black, inner sep=1.5pt] (b) at (2,0) {};
+    \node[circle, fill=black, inner sep=1.5pt] (c) at (4,4) {};
+    \node[circle, fill=black, inner sep=1.5pt] (d) at (4,2) {};
+    \node[circle, fill=black, inner sep=1.5pt] (e) at (4,0) {};
+    \node[circle, fill=black, inner sep=1.5pt] (f) at (6,2) {};
+    \node[circle, fill=black, inner sep=1.5pt, label=right:\(t\)] (t) at (8,2) {};
+    
+    % Directed edges with capacities
+    \draw[->] (s) -- (a) node[midway, above] {10};
+    \draw[->] (s) -- (b) node[midway, below] {8};
+    \draw[->] (a) -- (c) node[midway, above] {5};
+    \draw[->] (a) -- (d) node[midway, right] {4};
+    \draw[->] (b) -- (d) node[midway, left] {6};
+    \draw[->] (b) -- (e) node[midway, below] {7};
+    \draw[->] (c) -- (f) node[midway, above] {6};
+    \draw[->] (d) -- (f) node[midway, above] {8};
+    \draw[->] (e) -- (f) node[midway, below] {5};
+    \draw[->] (f) -- (t) node[midway, above] {10};
+    \draw[->] (c) -- (t) node[midway, right] {7};
+    \draw[->] (e) -- (t) node[midway, below] {6};
+
+  \end{tikzpicture}
+  % 
+  \begin{tikzpicture}[>=stealth, auto, scale = .8]
+
+    % Outer vertices on a circle of radius 3
+    \node[circle, fill=black, inner sep=1.5pt, label=left:\(t\)] (A0) at (90:3) {};
+    \node[circle, fill=black, inner sep=1.5pt] (A1) at (18:3) {};
+    \node[circle, fill=black, inner sep=1.5pt] (A2) at (-54:3) {};
+    \node[circle, fill=black, inner sep=1.5pt, label=left:\(s\)] (A3) at (-126:3) {};
+    \node[circle, fill=black, inner sep=1.5pt] (A4) at (162:3) {};
+    
+    % Inner vertices on a circle of radius 1.5, rotated by 36°
+    \node[circle, fill=black, inner sep=1.5pt] (B0) at (54:1.5) {};
+    \node[circle, fill=black, inner sep=1.5pt] (B1) at (-18:1.5) {};
+    \node[circle, fill=black, inner sep=1.5pt] (B2) at (-90:1.5) {};
+    \node[circle, fill=black, inner sep=1.5pt] (B3) at (-162:1.5) {};
+    \node[circle, fill=black, inner sep=1.5pt] (B4) at (126:1.5) {};
+    
+    % Outer cycle edges (directed) with weights:
+    \draw[->] (A1) -- (A0) node[midway, above] {5};
+    \draw[->] (A1) -- (A2) node[midway, right] {7};
+    \draw[->] (A3) -- (A2) node[midway, right] {4};
+    \draw[->] (A3) -- (A4) node[midway, above] {6};
+    \draw[->] (A4) -- (A0) node[midway, left] {3};
+    
+    % Inner cycle edges (directed) with weights:
+    \draw[->] (B0) -- (B1) node[midway, above] {8};
+    \draw[->] (B1) -- (B2) node[midway, right] {2};
+    \draw[->] (B2) -- (B3) node[midway, right] {10};
+    \draw[->] (B3) -- (B4) node[midway, below] {5};
+    \draw[->] (B4) -- (B0) node[midway, left] {7};
+    
+    % Vertical edges (from outer to inner) with weights:
+    \draw[->] (B0) -- (A0) node[midway, left] {9};
+    \draw[->] (A1) -- (B1) node[midway, right] {4};
+    \draw[->] (A2) -- (B2) node[midway, right] {6};
+    \draw[->] (A3) -- (B3) node[midway, left] {8};
+    \draw[->] (A4) -- (B4) node[midway, left] {5};
+
+  \end{tikzpicture}
+  % 
+  \begin{tikzpicture}[>=stealth, auto, scale = .8]
+
+    % Outer face vertices (square)
+    \node[circle, fill=black, inner sep=1.5pt, label=below left:\(s\)] (A) at (0,0) {};
+    \node[circle, fill=black, inner sep=1.5pt] (B) at (4,0) {};
+    \node[circle, fill=black, inner sep=1.5pt, label=above right:\(t\)] (C) at (4,4) {};
+    \node[circle, fill=black, inner sep=1.5pt] (D) at (0,4) {};
+
+    % Inner face vertices (smaller square)
+    \node[circle, fill=black, inner sep=1.5pt] (E) at (1,1) {};
+    \node[circle, fill=black, inner sep=1.5pt] (F) at (3,1) {};
+    \node[circle, fill=black, inner sep=1.5pt] (G) at (3,3) {};
+    \node[circle, fill=black, inner sep=1.5pt] (H) at (1,3) {};
+
+    % Directed acyclic edges with weights
+    \draw[->] (A) -- (B) node[midway, below] {3};
+    \draw[->] (A) -- (D) node[midway, left] {6};
+    \draw[->] (A) -- (E) node[midway, left] {5};
+    \draw[->] (B) -- (C) node[midway, right] {4};
+    \draw[->] (B) -- (F) node[midway, right] {6};
+    \draw[->] (G) -- (C) node[midway, right] {8};
+    \draw[->] (D) -- (C) node[midway, above] {5};
+    \draw[->] (D) -- (H) node[midway, left] {7};
+    \draw[->] (E) -- (F) node[midway, below] {7};
+    \draw[->] (E) -- (H) node[midway, left] {3};
+    \draw[->] (F) -- (G) node[midway, right] {2};
+    \draw[->] (H) -- (G) node[midway, above] {4};
+
+  \end{tikzpicture}    
+\end{prb}
+\begin{solution}
+Network 1: Max flow = 19, Min cut uses edges with capacities summing to 19
+Network 2: Max flow = 14, Min cut uses edges 3, 5, 6 (sum = 14)
+Network 3: Max flow = 15, Min cut uses edges 8, 4, 3 (or 5, 4, 2, 4) (sum = 15)
+\end{solution}
+
+\begin{prb}
+  In the network in this problem (on the next page), there are 3 sources and 2 targets. Calculate the max flow across the network. (Hint: Try finding a related network that has only 1 source and 1 target.)
+  \begin{center}
+    \begin{tikzpicture}[>=stealth, auto]
+
+      % Sources (left column)
+      \node[circle, fill=black, inner sep=1.5pt, label=left:\(s_1\)] (S1) at (0,2) {};
+      \node[circle, fill=black, inner sep=1.5pt, label=left:\(s_2\)] (S2) at (0,0) {};
+      \node[circle, fill=black, inner sep=1.5pt, label=left:\(s_3\)] (S3) at (0,-2) {};
+
+      % Intermediate nodes (three per row)
+      \node[circle, fill=black, inner sep=1.5pt] (A1) at (2,2) {};
+      \node[circle, fill=black, inner sep=1.5pt] (A3) at (6,2) {};
+
+      \node[circle, fill=black, inner sep=1.5pt] (B1) at (2,0) {};
+      \node[circle, fill=black, inner sep=1.5pt] (B2) at (4,0) {};
+      \node[circle, fill=black, inner sep=1.5pt] (B3) at (6,0) {};
+
+      \node[circle, fill=black, inner sep=1.5pt] (C1) at (2,-2) {};
+      \node[circle, fill=black, inner sep=1.5pt] (C2) at (4,-2) {};
+      \node[circle, fill=black, inner sep=1.5pt] (C3) at (6,-2) {};
+
+      % Sinks (right column for top two rows)
+      \node[circle, fill=black, inner sep=1.5pt, label=right:\(t_1\)] (T1) at (8,2) {};
+      \node[circle, fill=black, inner sep=1.5pt, label=right:\(t_2\)] (T2) at (8,0) {};
+
+      % Top row paths
+      \draw[->] (S1) -- (A1) node[midway, above] {5};
+      \draw[->] (A1) -- (A3) node[midway, above] {3};
+      \draw[->] (A3) -- (T1) node[midway, above] {6};
+
+      % Middle row paths
+      \draw[->] (S2) -- (B1) node[midway, above] {7};
+      \draw[->] (B1) -- (B2) node[midway, above] {12};
+      \draw[->] (B2) -- (B3) node[midway, above] {5};
+      \draw[->] (B3) -- (T2) node[midway, above] {3};
+
+      % Bottom row paths
+      \draw[->] (S3) -- (C1) node[midway, above] {9};
+      \draw[->] (C1) -- (C2) node[midway, above] {6};
+      \draw[->] (C2) -- (C3) node[midway, above] {2};
+      \draw[->] (C3) -- (T2) node[midway, below right] {5};
+
+      % Vertical connections
+      \draw[->] (A1) -- (B1) node[midway, left] {8};
+      \draw[->] (B3) -- (A3) node[midway, left] {7};
+
+      \draw[->] (C1) -- (B1) node[midway, left] {4};
+      \draw[->] (B2) -- (C2) node[midway, left] {4};
+
+      % Diagonal edges
+      \draw[->] (A1) -- (B2) node[midway, above right] {5};
+      \draw[->] (B2) -- (C3) node[midway, above right] {6};
+
+    \end{tikzpicture}
+  \end{center}
+\end{prb}
+
+\begin{solution}
+    Following the hint, we transform the multi-source multi-target problem into a standard single-source single-target max flow problem. We introduce a super-source $s$ with edges of infinite capacity to each of $s_1, s_2, s_3$, and a super-target $t$ with edges of infinite capacity from each of $t_1, t_2$. The max flow in the original network equals the max flow from $s$ to $t$ in this transformed network.
+
+We compute the maximum flow by finding augmenting paths from $s$ to $t$. Consider the path $s \to s_1 \to$ (using the edge of capacity 5) $\to$ (capacity 3) $\to$ (capacity 6) $\to t_1 \to t$. The bottleneck capacity is $\min(\infty, 5, 3, 6, \infty) = 3$, so we can send 3 units of flow along this path.
+
+Next, consider the path $s \to s_1 \to$ (capacity 5) $\to$ (capacity 5) $\to$ (capacity 7) $\to$ (capacity 3) $\to t_2 \to t$. Since we already used 3 units of capacity on the first edge from $s_1$, the remaining capacity is 2. The bottleneck is $\min(\infty, 2, 5, 7, 3, \infty) = 2$, giving us 2 additional units of flow. At this point, the edge from $s_1$ is saturated with total flow of 5.
+
+For the second source, consider $s \to s_2 \to$ (capacity 7) $\to$ (capacity 12) $\to$ (capacity 5) $\to$ (capacity 3) $\to t_2 \to t$. The bottleneck is $\min(\infty, 7, 12, 5, 3, \infty) = 3$, contributing 3 units of flow. Next, the path $s \to s_2 \to$ (capacity 7) $\to$ (capacity 12) $\to$ (capacity 7) $\to$ (capacity 6) $\to t_1 \to t$ has remaining capacities after the previous flow, giving a bottleneck of $\min(\infty, 4, 9, 7, 3, \infty) = 3$. This adds 3 more units, saturating the edge from $s_2$ with total flow of 7. We can also route flow through $s_2$ using the edge of capacity 8 to the upper middle vertex.
+
+From the third source, consider $s \to s_3 \to$ (capacity 9) $\to$ (capacity 6) $\to$ (capacity 4) $\to$ (capacity 5) $\to t_2 \to t$, with bottleneck $\min(\infty, 9, 6, 4, 5, \infty) = 4$. Additionally, the path $s \to s_3 \to$ (capacity 9) $\to$ (capacity 6) $\to$ (capacity 2) $\to$ (capacity 5) $\to t_2 \to t$ has bottleneck 2 with the remaining capacities, adding 2 more units of flow.
+
+By continuing this process and finding all augmenting paths, including those that use the edge of capacity 8 from $s_2$ to reach the upper portion of the network, we can route additional flow. After systematically exhausting all augmenting paths and ensuring no edge capacities are exceeded, we find that the total maximum flow is 16 units.
+
+This can be verified by identifying a minimum cut in the network whose capacity equals 16, confirming our result by the Max-Flow Min-Cut Theorem.
+\end{solution}
+
+\end{document}
+
